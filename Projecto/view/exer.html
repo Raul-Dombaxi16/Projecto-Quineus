@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let notas=[];
+        let i;
+        let media=0;
+        let somar=0;
+        for (i =0; i<3;i++) {
+            notas.push(Number(prompts("Informe a nota")));
+             somar=somar+notas[i]
+            }
+
+            media=somar/3;
+
+        function verificarMedia(media) {
+           
+            if(media>=10){
+                alert(`Excelente media ${media}`)
+            }
+            else{
+                alert(`fraco sua media ${media}`)
+            }
+            
+        }      
+      alert(verificarMedia(media))
+
+        
+    </script>
+</body>
+</html>
