@@ -2,7 +2,7 @@
 $server = "localhost";
 $user = "root";
 $password = "";
-$database = "NOSSO";
+$database = "registo_Alunos";
 
 $conexao = new mysqli($server,$user,$password,$database);
 if($conexao ->connect_error){
