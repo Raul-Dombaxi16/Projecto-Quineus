@@ -1,294 +1,566 @@
+
 <?php
-ini_set('display', 1);
+ini_set('display_errors', '0');
 error_reporting(E_ALL & ~E_DEPRECATED);
-require('../fpdf19/fpdf.php');
 
-include("conexao.php");
+require_once __DIR__ . '/../fpdf19/fpdf.php';
+require_once __DIR__ . '/conexao.php';
 
-// Verifica se o ID foi passado no URL
-if (!isset($_GET['id'])) {
-    die("Estudante não encontrado.");
+// ============================================
+// 1. VALIDAR O ID DO ESTUDANTE
+// ============================================
+
+if (!isset($_GET['id']) || !ctype_digit($_GET['id'])) {
+    exit('Estudante não encontrado.');
 }
 
-// Converte o ID para número inteiro (segurança)
-// intval() → "valor_inteiro"
-$id = intval($_GET['id']);
+$id = (int) $_GET['id'];
 
-// Busca os dados do estudante na base de dados
-// query() → "consultar"
-$resultado = $conexao->query("SELECT * FROM alunos WHERE id = $id");
+// Consulta preparada para maior segurança
+$stmt = $conexao->prepare(
+    "SELECT * FROM alunos WHERE id = ?"
+);
 
-// Se não encontrar nenhum registo, para tudo
-// num_rows → "número_de_linhas"
-if ($resultado->num_rows == 0) {
-    die("Estudante não encontrado.");
+if (!$stmt) {
+    exit('Erro ao consultar os dados do estudante.');
 }
 
-// Guarda os dados numa variável como array associativo
-// fetch_assoc() → "buscar_associativo"
+$stmt->bind_param('i', $id);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
 $estudante = $resultado->fetch_assoc();
 
-// --------------------------------------------
-// CONFIGURAÇÕES DA ESCOLA
-// --------------------------------------------
-$nome_escola = "Instituto Médio de Gestão Quineus";
-$iban_escola = "AO06 0040 0000 1234 5678 9012 3";
+$stmt->close();
+
+if (!$estudante) {
+    exit('Estudante não encontrado.');
+}
 
 // ============================================
-// CRIAÇÃO DO PDF
+// 2. CONFIGURAÇÕES DA ESCOLA
 // ============================================
 
-// Cria uma classe personalizada que herda do FPDF
-// class → "classe"
-// extends → "herda_de"
-class FichaPDF extends FPDF {
+$nome_escola = 'Instituto Médio de Gestão Quineus';
+$sigla_escola = 'I.M.G.Q.';
+$iban_escola = 'AO06 0040 0000 1234 5678 9012 3';
 
-    // Propriedade para guardar o nome da escola
-    // public → "público" (acessível de fora)
-    public $nome_escola = "";
+$caminho_logo = __DIR__ . '/../img/logo.jpeg';
 
-    // Propriedade para guardar o IBAN
-    public $iban_escola = "";
+// Cores
+define('AZUL', [24, 54, 82]);
+define('AZUL_CLARO', [235, 241, 246]);
+define('CINZA', [100, 110, 120]);
+define('DOURADO', [210, 164, 55]);
 
-    // Método que corre automaticamente no topo de cada página
-    // function → "função"
-    // Cabecalho() → "cabeçalho"
-    function Header() {
-        // Define a fonte: Arial, Negrito, tamanho 22
-        // SetFont() → "definir_fonte"
-        $this->SetFont('Arial', 'B', 22);
+// Conversão de caracteres para a versão antiga do FPDF
+function textoPDF($texto)
+{
+    $texto = (string) $texto;
 
-        // Define a cor do texto em RGB (azul)
-        // SetTextColor() → "definir_cor_do_texto"
-        $this->SetTextColor(26, 115, 232);
+    if (function_exists('iconv')) {
+        $resultado = iconv(
+            'UTF-8',
+            'windows-1252//TRANSLIT',
+            $texto
+        );
 
-        // Escreve o nome da escola centrado
-        // Cell() → "célula"
-        // utf8_decode() → "descodificar_utf8" (converte acentos)
-        // $this-> → "este" (refere-se ao próprio objeto)
-        $this->Cell(0, 12, utf8_decode($this->nome_escola), 0, 1, 'C');
+        if ($resultado !== false) {
+            return $resultado;
+        }
+    }
 
-        // Define a cor das linhas (azul)
-        // SetDrawColor() → "definir_cor_do_desenho"
-        $this->SetDrawColor(26, 115, 232);
+    return utf8_decode($texto);
+}
 
-        // Define a espessura da linha
-        // SetLineWidth() → "definir_largura_da_linha"
-        $this->SetLineWidth(0.5);
+// ============================================
+// 3. CLASSE PERSONALIZADA DO PDF
+// ============================================
 
-        // Desenha uma linha horizontal separadora
-        // Line() → "linha"
-        // GetY() → "obter_Y" (posição vertical atual)
-        $this->Line(10, $this->GetY() + 2, 200, $this->GetY() + 2);
+class FichaPDF extends FPDF
+{
+    public $nome_escola = '';
+    public $sigla_escola = '';
+    public $iban_escola = '';
+    public $caminho_logo = '';
 
-        // Salta 8 milímetros
-        // Ln() → "linha_nova" (Line New)
-        $this->Ln(8);
+    // Cabeçalho
+    function Header()
+    {
+        // Linha superior discreta
+        $this->SetFillColor(24, 54, 82);
+        $this->Rect(0, 0, 210, 3, 'F');
 
-        // Define fonte para o título
+        // Logótipo original da escola
+        if (is_file($this->caminho_logo)) {
+            $this->Image(
+                $this->caminho_logo,
+                12, 9, 28
+            );
+        }
+
+        // Nome da escola
+        $this->SetXY(43, 12);
+        $this->SetFont('Arial', 'B', 14);
+        $this->SetTextColor(24, 54, 82);
+
+        $this->Cell(
+            153, 8,
+            textoPDF($this->nome_escola),
+            0, 1, 'C'
+        );
+
+        // Sigla
+        $this->SetX(43);
+        $this->SetFont('Arial', '', 10);
+        $this->SetTextColor(100, 110, 120);
+
+        $this->Cell(
+            153, 6,
+            textoPDF($this->sigla_escola),
+            0, 1, 'C'
+        );
+
+        // Linha separadora
+        $this->SetDrawColor(210, 164, 55);
+        $this->SetLineWidth(0.8);
+        $this->Line(12, 41, 198, 41);
+
+        // Título da ficha
+        $this->SetY(46);
         $this->SetFont('Arial', 'B', 16);
+        $this->SetTextColor(24, 54, 82);
 
-        // Define cor do texto para preto
-        $this->SetTextColor(0, 0, 0);
+        $this->Cell(
+            0, 9,
+            textoPDF('FICHA DE INSCRIÇÃO'),
+            0, 1, 'C'
+        );
 
-        // Escreve o título "FICHA DE INSCRIÇÃO"
-        $this->Cell(0, 10, utf8_decode('FICHA DE INSCRIÇÃO'), 0, 1, 'C');
+        $this->SetFont('Arial', '', 9);
+        $this->SetTextColor(100, 110, 120);
 
-        // Salta 5 milímetros
+        $this->Cell(
+            0, 5,
+            textoPDF('DADOS DO CANDIDATO'),
+            0, 1, 'C'
+        );
+
         $this->Ln(5);
     }
 
-    // Método que corre automaticamente no fundo de cada página
-    function Footer() {
-        // Posiciona 25 mm a contar do fundo da página
-        // SetY() → "definir_Y" (posição vertical)
-        $this->SetY(-25);
+    // Rodapé
+    function Footer()
+    {
+        $this->SetY(-24);
 
-        // Define cor da linha (cinza)
-        $this->SetDrawColor(180, 180, 180);
+        $this->SetDrawColor(210, 218, 225);
+        $this->SetLineWidth(0.4);
+        $this->Line(12, $this->GetY(), 198, $this->GetY());
 
-        // Desenha linha separadora
-        $this->Line(10, $this->GetY(), 200, $this->GetY());
-
-        // Salta 3 milímetros
         $this->Ln(3);
 
-        // Escreve o IBAN da escola
-        $this->SetFont('Arial', 'B', 10);
-        $this->SetTextColor(0, 0, 0);
-        $this->Cell(0, 6, utf8_decode('IBAN da Escola: ') . $this->iban_escola, 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 8);
+        $this->SetTextColor(24, 54, 82);
 
-        // Escreve aviso em letra pequena
-        // 'I' → itálico
-        $this->SetFont('Arial', 'I', 8);
+        $this->Cell(
+            0, 5,
+            textoPDF('IBAN DA ESCOLA: ' . $this->iban_escola),
+            0, 1, 'C'
+        );
+
+        $this->SetFont('Arial', 'I', 7);
         $this->SetTextColor(120, 120, 120);
-        $this->Cell(0, 5, utf8_decode('Documento gerado automaticamente pelo sistema'), 0, 0, 'C');
+
+        $this->Cell(
+            0, 4,
+            textoPDF(
+                'Documento gerado automaticamente pelo Sistema Quineus'
+            ),
+            0, 1, 'C'
+        );
+
+        $this->SetY(-8);
+        $this->SetFont('Arial', '', 7);
+
+        $this->Cell(
+            0, 4,
+            textoPDF('Página ' . $this->PageNo()),
+            0, 0, 'R'
+        );
     }
 }
 
-// Cria o PDF (Retrato, milímetros, A4)
-// 'P' → Portrait (retrato)
-// 'mm' → milímetros
-// 'A4' → tamanho do papel
+// ============================================
+// 4. CRIAR O PDF
+// ============================================
+
 $pdf = new FichaPDF('P', 'mm', 'A4');
 
-// Passa os valores para dentro da classe
-$pdf->nome_escola = $nome_escola;
-$pdf->iban_escola = $iban_escola;
+$pdf->SetMargins(12, 10, 12);
+$pdf->SetAutoPageBreak(true, 28);
 
-// Adiciona uma página em branco
-// AddPage() → "adicionar_página"
+$pdf->nome_escola = $nome_escola;
+$pdf->sigla_escola = $sigla_escola;
+$pdf->iban_escola = $iban_escola;
+$pdf->caminho_logo = $caminho_logo;
+
 $pdf->AddPage();
 
-// Define a fonte do corpo do documento
-$pdf->SetFont('Arial', '', 12);
+$pdf->SetFont('Arial', '', 11);
+$pdf->SetTextColor(45, 55, 65);
 
-// --------------------------------------------
-// FUNÇÃO AUXILIAR: Desenhar linha da tabela
-// --------------------------------------------
-// Cria uma função para evitar repetir código
-function linhaTabela($pdf, $etiqueta, $valor) {
+// ============================================
+// 5. FUNÇÃO PARA TÍTULOS DAS SECÇÕES
+// ============================================
 
-    // Define cor de fundo (cinza claro)
-    // SetFillColor() → "definir_cor_de_preenchimento"
-    $pdf->SetFillColor(240, 240, 240);
+function tituloSecao($pdf, $titulo)
+{
+    $pdf->Ln(3);
 
-    // Define fonte (negrito)
-    $pdf->SetFont('Arial', 'B', 11);
+    $pdf->SetFillColor(235, 241, 246);
+    $pdf->SetTextColor(24, 54, 82);
+    $pdf->SetFont('Arial', 'B', 10);
 
-    // Desenha a célula da etiqueta (coluna esquerda)
-    // 55 = largura; 12 = altura
-    // 1 = borda; 0 = sem quebra; 'L' = esquerda
-    // true = preenchimento ativo
-    $pdf->Cell(55, 12, utf8_decode($etiqueta), 1, 0, 'L', true);
+    $pdf->Cell(
+        186, 8,
+        textoPDF('  ' . $titulo),
+        0, 1, 'L', true
+    );
 
-    // Define fonte (normal)
-    $pdf->SetFont('Arial', '', 11);
-
-    // Desenha a célula do valor (coluna direita)
-    // 0 = largura até ao fim da linha; 1 = com quebra
-    $pdf->Cell(0, 12, utf8_decode($valor), 1, 1, 'L');
+    $pdf->SetTextColor(45, 55, 65);
+    $pdf->Ln(2);
 }
 
-// --------------------------------------------
-// DADOS DO ESTUDANTE
-// --------------------------------------------
+// ============================================
+// 6. FUNÇÃO PARA LINHAS DA TABELA
+// ============================================
 
-// Nome completo
-linhaTabela($pdf, 'Nome Completo:', $estudante['nome_completo']);
+function linhaTabela($pdf, $etiqueta, $valor)
+{
+    $altura = 10;
+    $larguraEtiqueta = 57;
+    $larguraValor = 129;
 
-// Número do BI
-linhaTabela($pdf, 'Número do BI:', $estudante['numero_bi']);
-
-// Data de nascimento (formatada para DD/MM/AAAA)
-// date() → "data"
-// strtotime() → "string_para_tempo" (converte texto em data)
-$data_formatada = date('d/m/Y', strtotime($estudante['data_nascimento']));
-linhaTabela($pdf, 'Data de Nascimento:', $data_formatada);
-
-// E-mail
-// linhaTabela($pdf, 'E-mail:', $estudante['email']);
-
-// Telefone
-linhaTabela($pdf, 'Telefone:', $estudante['telefone']);
-
-// Curso
-linhaTabela($pdf, 'Curso Pretendido:', $estudante['curso']);
-
-// Número de inscrição (gerado a partir do ID)
-// str_pad() → "preencher_string"
-// STR_PAD_LEFT → "preencher_pela_esquerda"
-$numero_inscricao = '#' . str_pad($estudante['id'], 5, '0', STR_PAD_LEFT);
-linhaTabela($pdf, 'Número de Inscrição:', $numero_inscricao);
-
-// Data da inscrição
-$data_inscricao = date('d/m/Y H:i', strtotime($estudante['data_inscricao']));
-linhaTabela($pdf, 'Data da Inscrição:', $data_inscricao);
-
-// --------------------------------------------
-// VALIDAÇÃO DA FOTO (sem inserir no PDF)
-// --------------------------------------------
-$pdf->Ln(10);
-
-$pdf->SetFont('Arial', 'B', 12);
-$pdf->Cell(0, 10, utf8_decode('Estado do Certificado:'), 0, 1, 'L');
-
-$caminho_foto = $estudante['caminho_foto'];
-
-// Verifica se o ficheiro existe no servidor
-// file_exists() → "ficheiro_existe"
-if (file_exists($caminho_foto)) {
-
-    // Obtém informações da imagem
-    // getimagesize() → "obter_tamanho_da_imagem"
-    $info_imagem = getimagesize($caminho_foto);
-
-    if ($info_imagem !== false) {
-
-        // [0] = largura em pixels
-        // [1] = altura em pixels
-        $largura_px = $info_imagem[0];
-        $altura_px  = $info_imagem[1];
-
-        // Condição: imagem com pelo menos 200x200 pixels
-        if ($largura_px >= 200 && $altura_px >= 200) {
-
-            $pdf->SetFont('Arial', '', 11);
-            $pdf->SetTextColor(0, 128, 0);  // Verde
-
-            // MultiCell() → "várias_células" (aceita várias linhas)
-            // \n → quebra de linha dentro do texto
-            // {$variavel} → interpolação
-            $pdf->MultiCell(0, 8, utf8_decode(
-                "Imagem enviada com sucesso.\n" .
-                "Dimensões: {$largura_px} x {$altura_px} pixels."
-            ), 0, 'L');
-
-        } else {
-            $pdf->SetFont('Arial', 'I', 11);
-            $pdf->SetTextColor(200, 0, 0);  // Vermelho
-
-            $pdf->MultiCell(0, 8, utf8_decode(
-                "Imagem enviada, mas com dimensões baixas.\n" .
-                "Dimensões: {$largura_px} x {$altura_px} pixels (mínimo recomendado: 200x200)."
-            ), 0, 'L');
-        }
-
-    } else {
-        $pdf->SetTextColor(200, 0, 0);
-        $pdf->SetFont('Arial', 'I', 11);
-        $pdf->Cell(0, 8, utf8_decode('Ficheiro inválido.'), 0, 1);
+    // Garantir espaço antes de desenhar a linha
+    if ($pdf->GetY() + $altura > 265) {
+        $pdf->AddPage();
     }
 
-}else{
-    $pdf->SetTextColor(200, 0, 0);
-    $pdf->SetFont('Arial', 'I', 11);
-    $pdf->Cell(0, 8, utf8_decode('Nenhuma imagem encontrada.'), 0, 1);
+    $x = 12;
+    $y = $pdf->GetY();
+
+    // Etiqueta
+    $pdf->SetFillColor(245, 247, 249);
+    $pdf->SetDrawColor(218, 224, 230);
+    $pdf->SetFont('Arial', 'B', 9);
+    $pdf->SetTextColor(24, 54, 82);
+
+    $pdf->SetXY($x, $y);
+
+    $pdf->Cell(
+        $larguraEtiqueta, $altura,
+        textoPDF($etiqueta),
+        1, 0, 'L', true
+    );
+
+    // Valor
+    $pdf->SetXY($x + $larguraEtiqueta, $y);
+    $pdf->SetFont('Arial', '', 10);
+    $pdf->SetTextColor(45, 55, 65);
+
+    $valor = trim((string) $valor);
+
+    if ($valor === '') {
+        $valor = 'Não informado';
+    }
+
+    $pdf->Cell(
+        $larguraValor, $altura,
+        textoPDF($valor),
+        1, 1, 'L'
+    );
 }
 
-// --------------------------------------------
-// NOTA IMPORTANTE
-// --------------------------------------------
-$pdf->Ln(8);
-$pdf->SetTextColor(0, 0, 0);
-$pdf->SetFont('Arial', 'B', 10);
-$pdf->Cell(0, 8, utf8_decode('NOTA IMPORTANTE:'), 0, 1, 'L');
+// ============================================
+// 7. NÚMERO E DATA DA INSCRIÇÃO
+// ============================================
+
+$numero_inscricao = '#' .
+    str_pad((string) $estudante['id'], 5, '0', STR_PAD_LEFT);
+
+$data_inscricao = 'Não registada';
+
+if (!empty($estudante['data_inscricao'])) {
+    $timestamp = strtotime($estudante['data_inscricao']);
+
+    if ($timestamp !== false) {
+        $data_inscricao = date('d/m/Y H:i', $timestamp);
+    }
+}
+
+$pdf->SetFillColor(24, 54, 82);
+$pdf->SetTextColor(255, 255, 255);
+$pdf->SetFont('Arial', 'B', 9);
+
+$pdf->Cell(
+    93, 10,
+    textoPDF('N.º DE INSCRIÇÃO: ' . $numero_inscricao),
+    0, 0, 'C', true
+);
+
+$pdf->SetFillColor(245, 177, 0);
+$pdf->SetTextColor(24, 54, 82);
+
+$pdf->Cell(
+    93, 10,
+    textoPDF('DATA: ' . $data_inscricao),
+    0, 1, 'C', true
+);
+
+// ============================================
+// 8. DADOS PESSOAIS
+// ============================================
+
+tituloSecao($pdf, '01. DADOS PESSOAIS');
+
+linhaTabela(
+    $pdf,
+    'Nome completo:',
+    $estudante['nome_completo'] ?? ''
+);
+
+linhaTabela(
+    $pdf,
+    'Número do BI:',
+    $estudante['numero_bi'] ?? ''
+);
+
+$data_formatada = 'Não informada';
+
+if (!empty($estudante['data_nascimento'])) {
+    $timestamp = strtotime($estudante['data_nascimento']);
+
+    if ($timestamp !== false) {
+        $data_formatada = date('d/m/Y', $timestamp);
+    }
+}
+
+linhaTabela(
+    $pdf,
+    'Data de nascimento:',
+    $data_formatada
+);
+
+linhaTabela(
+    $pdf,
+    'Telefone:',
+    $estudante['telefone'] ?? ''
+);
+
+// E-mail, se existir na tabela
+if (isset($estudante['email'])) {
+    linhaTabela(
+        $pdf,
+        'E-mail:',
+        $estudante['email']
+    );
+}
+
+// ============================================
+// 9. INFORMAÇÕES ACADÉMICAS
+// ============================================
+
+tituloSecao($pdf, '02. INFORMAÇÕES ACADÉMICAS');
+
+linhaTabela(
+    $pdf,
+    'Curso pretendido:',
+    $estudante['curso'] ?? ''
+);
+
+// ============================================
+// 10. VALIDAÇÃO E EXIBIÇÃO DA FOTOGRAFIA
+// ============================================
+
+tituloSecao($pdf, '03. FOTOGRAFIA DO CANDIDATO');
+
+$caminho_foto = $estudante['caminho_foto'] ?? '';
+$foto_real = '';
+
+if ($caminho_foto !== '') {
+    $candidatos = [
+        $caminho_foto,
+        __DIR__ . '/../' . ltrim($caminho_foto, '/\\')
+    ];
+
+    foreach ($candidatos as $candidato) {
+        if (is_file($candidato)) {
+            $info = @getimagesize($candidato);
+
+            if ($info !== false) {
+                $tipos_permitidos = [
+                    IMAGETYPE_JPEG,
+                    IMAGETYPE_PNG,
+                    IMAGETYPE_GIF
+                ];
+
+                if (in_array($info[2], $tipos_permitidos, true)) {
+                    $foto_real = $candidato;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+if ($foto_real !== '') {
+    $info_imagem = getimagesize($foto_real);
+
+    $largura_px = $info_imagem[0];
+    $altura_px = $info_imagem[1];
+
+    $yFoto = $pdf->GetY();
+
+    // Fotografia no lado direito
+    $pdf->SetDrawColor(24, 54, 82);
+    $pdf->Rect(160, $yFoto, 30, 35);
+
+    $pdf->Image(
+        $foto_real,
+        161,
+        $yFoto + 1,
+        28,
+        33
+    );
+
+    $pdf->SetXY(12, $yFoto + 3);
+    $pdf->SetFont('Arial', '', 9);
+    $pdf->SetTextColor(45, 55, 65);
+
+    if ($largura_px >= 200 && $altura_px >= 200) {
+        $mensagem_foto =
+            "Imagem validada com sucesso.\n" .
+            "Dimensões: {$largura_px} x {$altura_px} pixels.";
+
+        $pdf->SetTextColor(0, 110, 65);
+    } else {
+        $mensagem_foto =
+            "Imagem com dimensões reduzidas.\n" .
+            "Dimensões: {$largura_px} x {$altura_px} pixels.\n" .
+            "Mínimo recomendado: 200 x 200 pixels.";
+
+        $pdf->SetTextColor(170, 70, 50);
+    }
+
+    $pdf->MultiCell(
+        140, 7,
+        textoPDF($mensagem_foto),
+        0, 'L'
+    );
+
+    $pdf->SetY($yFoto + 39);
+} else {
+    $pdf->SetFont('Arial', 'I', 10);
+    $pdf->SetTextColor(170, 70, 50);
+
+    $pdf->Cell(
+        186, 8,
+        textoPDF('Nenhuma imagem válida foi encontrada.'),
+        0, 1, 'L'
+    );
+}
+
+$pdf->SetTextColor(45, 55, 65);
+
+// ============================================
+// 11. DECLARAÇÃO
+// ============================================
+
+tituloSecao($pdf, '04. DECLARAÇÃO');
 
 $pdf->SetFont('Arial', '', 10);
-$pdf->MultiCell(0, 6, utf8_decode(
-    'Apresente esta ficha impressa no dia da matrícula, juntamente com o ' .
-    'Bilhete de Identidade original e o certificado de habilitações.'
-), 0, 'L');
 
-// --------------------------------------------
-// SAÍDA DO PDF
-// --------------------------------------------
-// Output() → "saída"
-// 'D' → Download (força descarregamento)
-// 'I' → Inline (mostra no navegador)
-// 'F' → Ficheiro (guarda no servidor)
-ob_end_clean(); // limpa qualquer lixo no buffer
-$pdf->Output('I' , 'ficha_inscricao_' . $estudante['id'] . '.pdf');
+$pdf->MultiCell(
+    186, 6,
+    textoPDF(
+        'Declaro que os dados apresentados nesta ficha são ' .
+        'verdadeiros e comprometo-me a apresentar os documentos ' .
+        'originais necessários para a confirmação da matrícula.'
+    ),
+    0, 'J'
+);
 
-// Fecha a ligação à base de dados
+// ============================================
+// 12. ASSINATURAS
+// ============================================
+
+$pdf->Ln(12);
+
+if ($pdf->GetY() + 18 > 265) {
+    $pdf->AddPage();
+    $pdf->Ln(5);
+}
+
+$pdf->SetDrawColor(130, 140, 150);
+
+$pdf->Cell(85, 1, '', 'T', 0);
+$pdf->Cell(16, 1, '', 0, 0);
+$pdf->Cell(85, 1, '', 'T', 1);
+
+$pdf->Ln(2);
+
+$pdf->SetFont('Arial', '', 8);
+$pdf->SetTextColor(80, 90, 100);
+
+$pdf->Cell(
+    85, 6,
+    textoPDF('Assinatura do candidato'),
+    0, 0, 'C'
+);
+
+$pdf->Cell(16, 6, '', 0, 0);
+
+$pdf->Cell(
+    85, 6,
+    textoPDF('Assinatura / carimbo da instituição'),
+    0, 1, 'C'
+);
+
+// ============================================
+// 13. NOTA IMPORTANTE
+// ============================================
+
+$pdf->Ln(4);
+
+$pdf->SetFillColor(255, 248, 225);
+$pdf->SetTextColor(80, 70, 45);
+$pdf->SetFont('Arial', '', 9);
+
+$pdf->MultiCell(
+    186, 6,
+    textoPDF(
+        'NOTA IMPORTANTE: apresente esta ficha impressa no dia ' .
+        'da matrícula, juntamente com o Bilhete de Identidade ' .
+        'original e o certificado de habilitações.'
+    ),
+    0, 'L', true
+);
+
+// ============================================
+// 14. GERAR O PDF NO NAVEGADOR
+// ============================================
+
 $conexao->close();
+
+// Remover saída anterior para não corromper o PDF
+while (ob_get_level() > 0) {
+    ob_end_clean();
+}
+
+$pdf->Output(
+    'I',
+    'ficha_inscricao_' . $estudante['id'] . '.pdf'
+);
+
+exit;

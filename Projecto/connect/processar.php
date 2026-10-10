@@ -1,109 +1,155 @@
+
 <?php
 
 // ============================================
 // FICHEIRO: index.php
-// FUNÇÃO: Mostrar formulário e processar inscrição
+// FUNÇÃO: Processar inscrição de estudantes
 // ============================================
 
-// Inclui o ficheiro de ligação à base de dados
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
 include("conexao.php");
 
-// Variável para guardar mensagens de erro (começa vazia)
 $mensagem_erro = "";
 
-// Verifica se o formulário foi enviado (método POST)
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+// Verifica se o formulário foi enviado
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // --------------------------------------------
-    // 1. RECEBER OS DADOS DO FORMULÁRIO
-    // --------------------------------------------
+    // ============================================
+    // 1. RECEBER E VALIDAR OS DADOS
+    // ============================================
 
-    // Recebe o nome completo digitado pelo utilizador
-    $nome_completo = $_POST['nome_completo'];
+    $nome_completo = trim($_POST["nome_completo"] ?? "");
+    $numero_bi = trim($_POST["nUmero_BI"] ?? "");
+    $data_nascimento = trim($_POST["data_nascimento"] ?? "");
+    $telefone = trim($_POST["telefone"] ?? "");
+    $curso = trim($_POST["curso"] ?? "");
+    $sexo = trim($_POST["sexo"] ?? "");
+    $classe = trim($_POST["classe"] ?? "");
+    $morada = trim($_POST["morada"] ?? "");
 
-    // Recebe o número do BI
-    $numero_bi = $_POST['nUmero_BI'];
-
-    // Recebe a data de nascimento
-    $data_nascimento = $_POST['data_nascimento'];
-
-    
-
-    // Recebe o telefone
-    $telefone = $_POST['telefone'];
-
-    // Recebe o curso escolhido
-    $curso = $_POST['curso'];
-    
-    $sexo = $_POST['sexo'];
-    $classe = $_POST['classe'];
-    $morada=$_POST['morada'];
-    
-
-    // --------------------------------------------
-    // 2. PROCESSAR A FOTO ENVIADA
-    // --------------------------------------------
-
-    // Pasta onde as fotos serão guardadas
-    $pasta_destino = "../uploads/";
-
-    // Extrai a extensão do ficheiro (ex: "jpg", "png")
-    // pathinfo() → "informação_do_caminho"
-    // PATHINFO_EXTENSION → "extensão_do_caminho"
-    $extensao = strtolower(pathinfo($_FILES['numero_foto']['name'], PATHINFO_EXTENSION));
-
-    // Gera um nome único para o ficheiro (evita nomes duplicados)
-    // uniqid() → "identificador_único"
-    $nome_ficheiro = uniqid("foto_") . "." . $extensao;
-
-    // Caminho completo onde a foto será guardada
-    $caminho_final = $pasta_destino . $nome_ficheiro;
-
-    // Lista de extensões permitidas
-    $extensoes_permitidas = ["jpg", "jpeg", "png"];
-
-    // --------------------------------------------
-    // 3. VALIDAÇÕES
-    // --------------------------------------------
-
-    // Verifica se a extensão está na lista permitida
-    // in_array() → "está_no_array"
-    if (!in_array($extensao, $extensoes_permitidas)) {
-        $mensagem_erro = "Erro: Apenas ficheiros JPG, JPEG ou PNG são aceites.";
+    if (
+        $nome_completo === "" ||
+        $numero_bi === "" ||
+        $data_nascimento === "" ||
+        $telefone === "" ||
+        $curso === "" ||
+        $sexo === "" ||
+        $classe === "" ||
+        $morada === ""
+    ) {
+        $mensagem_erro = "Preencha todos os campos obrigatórios.";
     }
-    // Verifica se o ficheiro é maior que 5MB
-    // 5 * 1024 * 1024 = 5 megabytes em bytes
-    elseif ($_FILES['numero_foto']['size'] > 5 * 1024 * 1024) {
-        $mensagem_erro = "Erro: O ficheiro não pode ser maior que 5MB.";
+
+    // Validar a data
+    if ($mensagem_erro === "") {
+        $data = DateTime::createFromFormat("!Y-m-d", $data_nascimento);
+
+        if (
+            !$data ||
+            $data->format("Y-m-d") !== $data_nascimento ||
+            $data > new DateTime("today")
+        ) {
+            $mensagem_erro = "Introduza uma data de nascimento válida.";
+        }
     }
-    // Verifica se é realmente uma imagem
-    // getimagesize() → "obter_tamanho_da_imagem"
-    elseif (getimagesize($_FILES['numero_foto']['tmp_name']) === false) {
-        $mensagem_erro = "Erro: O ficheiro não é uma imagem válida.";
+
+    // ============================================
+    // 2. VALIDAR A FOTOGRAFIA
+    // ============================================
+
+    $ficheiro = $_FILES["numero_foto"] ?? null;
+
+    if ($mensagem_erro === "") {
+
+        if (
+            !$ficheiro ||
+            $ficheiro["error"] !== UPLOAD_ERR_OK
+        ) {
+            $mensagem_erro = "Selecione uma fotografia válida.";
+        } elseif ($ficheiro["size"] > 5 * 1024 * 1024) {
+            $mensagem_erro = "A fotografia não pode ultrapassar 5 MB.";
+        }
     }
-    // Se passou em todas as validações...
-    else {
 
-        // Move o ficheiro da pasta temporária para a pasta final
-        // move_uploaded_file() → "mover_ficheiro_enviado"
-        // tmp_name → "nome_temporário"
-        if (move_uploaded_file($_FILES['numero_foto']['tmp_name'], $caminho_final)) {
+    // ============================================
+    // 3. GUARDAR A FOTOGRAFIA
+    // ============================================
 
-            // --------------------------------------------
-            // 4. INSERIR NA BASE DE DADOS (com prepare)
-            // --------------------------------------------
+    $pasta_destino = __DIR__ . "/../uploads/";
+    $caminho_foto = "";
 
-            // Prepara o comando SQL com placeholders (?)
-            // prepare() → "preparar"
-            $instrucao = $conexao->prepare(
-                "INSERT INTO alunos 
-                (nome_completo, numero_bi, data_nascimento, telefone, curso, caminho_foto,sexo,classe,morada) 
-                VALUES (?,?,?,?,?,?,?,?,?)"
-            );
+    if ($mensagem_erro === "") {
 
-            // Liga os valores aos placeholders
-            // bind_param() → "ligar_parâmetros"
-            // "sssssss" = 7 strings (um 's' para cada valor)
+        // Verifica o tipo real do ficheiro
+        $informacao_imagem = @getimagesize($ficheiro["tmp_name"]);
+
+        $tipos_permitidos = [
+            IMAGETYPE_JPEG => "jpg",
+            IMAGETYPE_PNG => "png"
+        ];
+
+        if (
+            $informacao_imagem === false ||
+            !isset($tipos_permitidos[$informacao_imagem[2]])
+        ) {
+            $mensagem_erro = "Apenas imagens JPG ou PNG são aceites.";
+        } else {
+
+            // Cria a pasta se ainda não existir
+            if (
+                !is_dir($pasta_destino) &&
+                !mkdir($pasta_destino, 0755, true)
+            ) {
+                $mensagem_erro = "Não foi possível criar a pasta de fotografias.";
+            } elseif (!is_writable($pasta_destino)) {
+                $mensagem_erro = "A pasta de fotografias não permite escrita.";
+            } else {
+
+                $extensao = $tipos_permitidos[$informacao_imagem[2]];
+
+                $nome_ficheiro = bin2hex(random_bytes(16))
+                    . "." . $extensao;
+
+                $destino_completo = $pasta_destino . $nome_ficheiro;
+
+                // Caminho relativo guardado na base de dados
+                $caminho_foto = "../uploads/" . $nome_ficheiro;
+
+                if (!move_uploaded_file(
+                    $ficheiro["tmp_name"],
+                    $destino_completo
+                )) {
+                    $mensagem_erro = "Não foi possível guardar a fotografia.";
+                }
+            }
+        }
+    }
+
+    // ============================================
+    // 4. INSERIR O ESTUDANTE NA BASE DE DADOS
+    // ============================================
+
+    if ($mensagem_erro === "") {
+
+        try {
+
+            $sql = "INSERT INTO alunos
+                (
+                    nome_completo,
+                    numero_bi,
+                    data_nascimento,
+                    telefone,
+                    curso,
+                    caminho_foto,
+                    sexo,
+                    classe,
+                    morada
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+            $instrucao = $conexao->prepare($sql);
+
             $instrucao->bind_param(
                 "sssssssss",
                 $nome_completo,
@@ -115,36 +161,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $sexo,
                 $classe,
                 $morada
-                
             );
 
-            // Executa o comando preparado
-            // execute() → "executar"
-            if ($instrucao->execute()) {
+            $instrucao->execute();
 
-                // Pega o ID gerado automaticamente pelo MySQL
-                // insert_id → "id_da_inserção"
-                $id_estudante = $instrucao->insert_id;
+            $id_estudante = $conexao->insert_id;
 
-                // Fecha a instrução (liberta memória)
-                // close() → "fechar"
-                $instrucao->close();
+            $instrucao->close();
+            $conexao->close();
 
-                // Redireciona o navegador para a página da ficha PDF
-                header("Location: ficha.php?id=" . $id_estudante);
-                exit();
+            // Redireciona para a ficha do estudante
+            header("Location: ficha.php?id=" . $id_estudante);
+            exit();
 
-            } else {
-                $mensagem_erro = "Erro ao registar: " . $instrucao->error;
+        } catch (mysqli_sql_exception $e) {
+
+            // Remove a fotografia se o registo falhar
+            if ($caminho_foto !== "") {
+                $ficheiro_guardado = $pasta_destino
+                    . basename($caminho_foto);
+
+                if (is_file($ficheiro_guardado)) {
+                    unlink($ficheiro_guardado);
+                }
             }
 
-        } else {
-            $mensagem_erro = "Erro: Não foi possível guardar a foto.";
+            if ($e->getCode() === 1062) {
+                $mensagem_erro = "Este número de BI já está registado.";
+            } else {
+                error_log("Erro ao registar estudante: " . $e->getMessage());
+                $mensagem_erro = "Não foi possível concluir a inscrição. Verifique os dados e tente novamente.";
+            }
         }
     }
 }
 ?>
 
-
-
-
+<?php if ($mensagem_erro !== ""): ?>
+    <div class="mensagem-erro" role="alert">
+        <?= htmlspecialchars($mensagem_erro, ENT_QUOTES, "UTF-8") ?>
+    </div>
+<?php endif; ?>

@@ -9,7 +9,7 @@ if($conexao ->connect_error){
     die("Erro de ligação".$conexao->connect_error);
 }
 // else{
-//     // echo "conexão  com sucesso";
+//     echo "conexão  com sucesso";
 // }
 $conexao->set_charset("utf8mb4")
 
