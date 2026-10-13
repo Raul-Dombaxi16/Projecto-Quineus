@@ -5,22 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-     @media (max-width:628px){
- 
-      footer {
-    width: 100%;
-     min-height:auto;
-    background: var(--footer);
-    padding: 45px 5% 20px;
-    color: white;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-  }
-}
- 
-  footer {
+        footer {
     width: 100%;
      min-height: 300px;
     background: var(--footer);
@@ -37,7 +22,6 @@
     gap: 40px;
     margin: 0 auto 30px;
     padding: 10px;
-    background: #062a5a;
 }
 footer h3 {
     font-size: 13px;
@@ -92,7 +76,12 @@ section[class="footer_child1"] .menu1 li {
 .footer_child3 a:hover {
     color: var(--palavras_i);
 }
-
+.initial .ter::before {
+    content: "•";
+    display: inline-block;
+    margin: 3px;
+    font-size: 10px;
+}
 .footer_4 p {
     color: #fffcfcd2;
     font-size: 12px;
@@ -100,7 +89,7 @@ section[class="footer_child1"] .menu1 li {
     line-height: 1.6;
 }
 .slr {
-    border-top: 1px solid rgba(255,255,255,.2);
+    border-bottom: 1px solid rgba(255,255,255,.2);
     width: 90%;
     text-align: center;
     display: block !important;
@@ -109,16 +98,35 @@ section[class="footer_child1"] .menu1 li {
     min-height: 30px;
     font-size: 11px;
     color: var(--fundo_sec);
-}  
-</style>
+}
+        @media (max-width: 700px) {
+
+    footer {
+        padding: 35px 15px 20px;
+    }
+    .foot_container {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+        padding: 5px;
+    }
+    section[class="footer_child1"] {
+        grid-column: span 2;
+    }
+    .footer_4 {
+        grid-column: span 2;
+    }
+    .slr {
+        width: 100%;
+        font-size: 10px;
+    }
+}
+
+    </style>
 </head>
-
 <body>
-    
-
-
-
-<section class="foot_container">
+    <footer>
+    <section class="foot_container">
         <section class="footer_child1">
             
         <h2>IMPGQ</h2>
@@ -127,7 +135,7 @@ section[class="footer_child1"] .menu1 li {
         <li class="ter">DEDICAÇÃO</li>
         <li class="ter">INOVAÇÃO</li>
         </ul>
-        <P>Formando o futuro com Excelência,<br>dedicação e Inovação </P><br>
+        <P>Formando o futuro com Excelência,<br>dedicação e Inovação </P>
         <article>
           <a href=""> <i class="fa-brands fa-facebook"></i></a>
           <a href=""> <i class="fa-brands fa-instagram"></i></a> 
@@ -156,7 +164,7 @@ section[class="footer_child1"] .menu1 li {
         </li>
         
         <li>
-            <a href="">Contacto</a>
+            <a href="https://wa.me/942252523">Contacto</a>
         </li>
         
     </ul>
@@ -191,8 +199,6 @@ section[class="footer_child1"] .menu1 li {
     <p class="slr">© 2026 IMPGQ-Todos os direitos reservados</p>
     
     
-</footer> <script src="script/script.js"></script>
+</footer>
 </body>
-
-
 </html>

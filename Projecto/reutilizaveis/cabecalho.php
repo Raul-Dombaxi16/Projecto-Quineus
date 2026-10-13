@@ -29,26 +29,31 @@ font-size: 14px;
     width: 100%;
     min-height: 75px;
     margin: 0 auto 12px;
-    background: var(--footer);
+    /* background: #fcfafafe; */~
+    background:black;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 12px 15px;
     gap: 20px;
-    color:white;
+    color: var(--text_p);
+    box-shadow:0 -1px 1px 3px rgba(0,0,0,0.1);
+    margin-bottom:2px;
+
 }
 
 .t_E {
     display: flex;
     align-items: center;
     flex-direction: row;
+    color: var(--text_p);
 }
 .t_E img {
     /* object-fit: cover; */
 }
 .titulo h1 {
     font-size: var(--text-primary);
-    color: var(--superficie);
+    color: var(--text_p);
 }
 .menu1 {
     display: flex;
@@ -56,6 +61,7 @@ font-size: 14px;
     gap: 5px;
     list-style: none;
     font-size: 9px;
+    color: var(--text_p);
 }
 .navegar {
     display: flex;
@@ -69,6 +75,7 @@ font-size: 14px;
     color: white;
     font-size: 13px;
     padding: 7px;
+    color: var(--text_p);
 }
 .navegar a:hover {
     color: var(--destaques);

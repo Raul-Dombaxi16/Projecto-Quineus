@@ -13,7 +13,7 @@
 </head>
 
 <body class="initial">
- <section class="header">
+ <section class="cabecalho">
     <section class="t_E">
         <img src="../img/logo.jpeg" alt="logo" width="70px" height="50px" style="border-radius: 6px; margin-right: 16px;">
       <section class="titulo">
@@ -34,7 +34,7 @@
         <li><a href="#escola">Escola</a></li>
         <li><a href="#cursos">Cursos</a></li>
         <li><a href="#recursos">Benefícios</a></li>
-        <li><a href="´consultas.php">Consultas</a></li>
+        <li><a href="consulta.php">Consultas</a></li>
         <li><a href="">Contacto</a></li>
         <li><a href="cadastre.php" style="padding:9px; background:var(--footer); color:white; border-radius:5px;" onmousehover="mudar()">Inscreva-se</a></li>
     </nav>
@@ -82,48 +82,42 @@
   <h2>Cursos que preparam para o futuro</h2>
   <section class="curso_element">
     <div>
-         <img src="../img/inf2.JPG" alt="" width="inherit"
+         <img src="" alt="" width="100%"
         height="50%">
       <h3>Tecnico de Informatica</h3> 
-      <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
     </div>
     <div>
-        <img src="../img/IMG_E9387.JPG" alt="" width="inherit"
+        <img src="" alt="" width="inherit"
         height="50%">
       <h3>Informatica de Gestão</h3> 
-      <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
     </div><div>
-         <img src="../img/inf5.JPG" alt="" width="inherit"
+         <img src="" alt="" width="inherit"
         height="50%">
       <h3>Gestão empresarial</h3> 
-      <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
     </div><div>
-         <img src="../img/inf3.JPG" alt="" width="inherit"
+         <img src="" alt="" width=""
         height="50%">
       <h3>Contabilidade</h3> 
-      <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
     </div>
     <div>
-         <img src="../img/inf1.JPG" alt="" width="inherit"
+         <img src="" alt="" width=""
         height="50%">
       <h3>GSI</h3> 
-      <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
     </div>
     <div>
-         <img src="img/inf1.JPG" alt="" width="inherit"
+         <img src="" alt="" width=""
         height="50%">
       <h3>recursos Humanos</h3> 
-      <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
     </div> 

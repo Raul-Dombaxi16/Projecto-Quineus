@@ -86,10 +86,8 @@
             <button type="submit"> Finalizar inscrição</button>
         </article>
     </form><br><br>  
-    <footer class="foot_cadastre">
-         <p class="slr">© 2026 IMPGQ-Todos os direitos reservados</p>
+      <?php include("../reutilizaveis/footer.php")?>
 
-    </footer>
     <script src="../script/script.js"></script>
 </body>
 </html>
