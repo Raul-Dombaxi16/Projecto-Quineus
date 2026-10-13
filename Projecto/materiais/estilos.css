@@ -31,17 +31,24 @@ body {
     --subtext: 16px;
 }
 
+
 .header {
     width: 100%;
     min-height: 75px;
-    margin: 0 auto 12px;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    gap: 20px;
+    margin: 0;
+
     background: var(--fundo_principal);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 15px;
-    gap: 20px;
+
+    
 }
+
 .t_E {
     display: flex;
     align-items: center;
@@ -53,6 +60,9 @@ body {
 .titulo h1 {
     font-size: var(--text-primary);
     color: var(--footer);
+}
+body.initial {
+    padding-top: 100px;
 }
 .menu1 {
     display: flex;
@@ -260,7 +270,7 @@ section[class="curso_element"] {
     width: 100%;
     max-width: 1200px;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     height: auto;
 }
@@ -270,15 +280,15 @@ section[class="curso_element"] div {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 12px;
+    padding: 15px;
     background: #edeff3fe;
     border-radius: 10px;
     overflow: hidden;
-    transition: 3s;
+    transition: 1.5s;
 }
 section[class="curso_element"] div:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 20px rgba(0,0,0,.10);
+    transform: translateY(-8.5px);
+    box-shadow: 0 9px 21px rgba(0,0,0,.10);
 }
 section[class="curso_element"] div img {
     width: 100%;
@@ -308,6 +318,14 @@ section[class="curso_element"] a {
     font-size: 13px;
     margin-top: auto;
     margin-bottom: 5px;
+    padding:5px;
+    border:2px solid var(--footer);
+    transition: background 1s linear;
+}
+section[class="curso_element"] a:hover{
+    text-decoration: none;
+    background:var(--footer);
+    color:white;
 }
 section[class="curso_element"] a::after {
     content: "→";
@@ -801,7 +819,28 @@ section[class="footer_child1"] .menu1 li {
         font-size: 10px;
     }
 }
+@media (min-width:1150px) {
+    .header {
+    width: 100%;
+    min-height: 75px;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    gap: 20px;
+    margin: 0;
 
+    background: var(--fundo_principal);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+}
 .cadastre {
     width: 100%;
     min-height: 100vh;

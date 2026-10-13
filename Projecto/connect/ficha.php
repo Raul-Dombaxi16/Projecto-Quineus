@@ -41,8 +41,8 @@ if (!$estudante) {
 // 2. CONFIGURAÇÕES DA ESCOLA
 // ============================================
 
-$nome_escola = 'Instituto Médio de Gestão Quineus';
-$sigla_escola = 'I.M.G.Q.';
+$nome_escola = 'Instituto Médio Privado de Gestão Quineus';
+$sigla_escola = 'I.M.P.G.Q.';
 $iban_escola = 'AO06 0040 0000 1234 5678 9012 3';
 
 $caminho_logo = __DIR__ . '/../img/logo.jpeg';
@@ -383,7 +383,7 @@ linhaTabela(
 // 10. VALIDAÇÃO E EXIBIÇÃO DA FOTOGRAFIA
 // ============================================
 
-tituloSecao($pdf, '03. FOTOGRAFIA DO CANDIDATO');
+tituloSecao($pdf, '03. CERTIFICADO DE HABILITAÇÕES');
 
 $caminho_foto = $estudante['caminho_foto'] ?? '';
 $foto_real = '';
@@ -445,10 +445,10 @@ if ($foto_real !== '') {
 
         $pdf->SetTextColor(0, 110, 65);
     } else {
-        $mensagem_foto =
-            "Imagem com dimensões reduzidas.\n" .
-            "Dimensões: {$largura_px} x {$altura_px} pixels.\n" .
-            "Mínimo recomendado: 200 x 200 pixels.";
+        // $mensagem_foto =
+        //     "Imagem com dimensões reduzidas.\n" .
+        //     "Dimensões: {$largura_px} x {$altura_px} pixels.\n" .
+        //     "Mínimo recomendado: 200 x 200 pixels.";
 
         $pdf->SetTextColor(170, 70, 50);
     }
@@ -559,7 +559,7 @@ while (ob_get_level() > 0) {
 }
 
 $pdf->Output(
-    'I',
+    'D',
     'ficha_inscricao_' . $estudante['id'] . '.pdf'
 );
 

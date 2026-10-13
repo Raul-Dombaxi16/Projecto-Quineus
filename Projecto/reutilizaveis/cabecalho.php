@@ -154,8 +154,7 @@ font-size: 14px;
 
     </section>
     <nav class="navegar">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="">Consultas</a></li>
+        <li><a href="consultas.php">Consultas</a></li>
         <li><a href="">Contacto</a></li>
         <li><a href="Home.php" style="padding:9px; background:var(--footer); color:white; border-radius:5px;" >inicio</a></li>
     </nav>

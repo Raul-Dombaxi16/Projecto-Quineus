@@ -34,7 +34,7 @@
         <li><a href="#escola">Escola</a></li>
         <li><a href="#cursos">Cursos</a></li>
         <li><a href="#recursos">Benefícios</a></li>
-        <li><a href="">Consultas</a></li>
+        <li><a href="´consultas.php">Consultas</a></li>
         <li><a href="">Contacto</a></li>
         <li><a href="cadastre.php" style="padding:9px; background:var(--footer); color:white; border-radius:5px;" onmousehover="mudar()">Inscreva-se</a></li>
     </nav>
@@ -119,14 +119,14 @@
       
       <a href="">Saiba mas</a>
     </div>
-    <!-- <div>
+    <div>
          <img src="img/inf1.JPG" alt="" width="inherit"
         height="50%">
-      <h3>GSI</h3> 
+      <h3>recursos Humanos</h3> 
       <p>Formação completa em tecnológias e sistemas de informação</p>
       
       <a href="">Saiba mas</a>
-    </div> -->
+    </div> 
   </section>
 
 </section>

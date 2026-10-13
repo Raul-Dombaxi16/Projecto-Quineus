@@ -18,9 +18,9 @@
     <form action="../connect/processar.php" method="POST" enctype="multipart/form-data" id="form">
 
         <article>
-            <i class="fa-solid fa-user-tie"></i>
+            
           <div>
-            <h2>Dados do Aluno</h2>
+            <h2><i class="fa-solid fa-user" style="background:var(--footer); padding:10px; border-radius:15px; color:white;"></i> &nbsp;Dados do Aluno</h2>
             <p>Informações pessoais e academicas</p>
           </div>  
         </article>
@@ -29,12 +29,12 @@
         <input type="text" value="" name="nome_completo" placeholder="Nome Completo" required>
         <article class="coluna">
             <label for="telefone">telefone<br>
-                <input type="number" value="" name="telefone" placeholder="9xx xxx xxx" required>
+                <input type="tel" id="telefone" name="telefone" placeholder="Ex: 923 000 000" pattern="[0-9 ]{9,12}" minlength="9" maxlength="12" required>
             </label>
             
         
         <label for="numero_bi">Numero do BI:<br>
-            <input type="number" value="" name="nUmero_BI" placeholder="Número BI" required>
+            <input type="text" maxLength="14" minLength="14" placeholder="Ex: 000123456LA041" name="nUmero_BI"  required>
         </label>
          <label for="morada">Morada:<br>
             <input type="text" value="" name="morada" placeholder="morada" required id="morada">
@@ -78,6 +78,7 @@
         </label>
         </article>
          <label for="foto">
+            <i class="fa fa-file" style="font-size:14px; padding:2px;"></i>
             <p> Clique para enviar o certificado</p>
             <input type="file" name="numero_foto" acept=".jpg.jpeg.png" required hidden style="text-align:center;" id="foto">
         </label><br> 
