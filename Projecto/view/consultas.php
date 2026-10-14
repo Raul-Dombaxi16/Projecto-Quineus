@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Consultas do  IMPGQ</title>
+  <title>Consultas — IMPGQ</title>
 
   <link rel="stylesheet" href="../materiais/estilos.css">
   <link rel="stylesheet"
@@ -13,7 +13,7 @@
 
 <body class="consultas">
   <header class="header">
-    <a class="marca" href="index.php" aria-label="Página inicial do IMPGQ">
+    <a class="marca" href="Home.php" aria-label="Página inicial do IMPGQ">
       
       <img src="../img/logo.jpeg" >
       <div class="marca-texto">
@@ -23,9 +23,9 @@
     </a>
 
     <nav class="navegacao" >
-      <a class="ativo" href="consultas.php">Consultas</a>
-      <a href="contacto.php">Contacto</a>
-      <a class="inicio" href="index.php">início</a>
+      <a class="ativo" href="cadastre.php">Cadastre</a>
+      <a href="https://wa.me/942252523">Contacto</a>
+      <a class="inicio" href="Home.php">início</a>
     </nav>
   </header>
 
@@ -46,7 +46,7 @@
       <form class="consulta-form" id="formConsulta">
         <label class="campo-pesquisa" for="identificador">
         <i class="fa-regular fa-user" aria-hidden="true"></i>
-      <input id="identificador"name="identificador" type="text" placeholder="Introduza o número da candidatura ou o seu nome completo..." required>
+      <input id="identificador" name="identificador" type="text" placeholder="Introduza o número da sua ficha para ser consultada..." required>
           
         </label>
 
@@ -60,7 +60,7 @@
 
       <section class="opcoes-consulta" aria-label="Informações disponíveis">
        
-       <a class="cartao-consulta" href="ficha.php">
+       <a class="cartao-consulta" href="../connect/ficha.php">
           
        <div class="cartao-icone" aria-hidden="true">
             <i class="fa-solid fa-file-circle-check"></i>

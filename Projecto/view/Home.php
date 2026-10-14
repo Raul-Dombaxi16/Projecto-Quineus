@@ -1,11 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="width=320">
-    <title>Document</title>
+    <title>IMPGQ — Página inicial</title>
     <link rel="stylesheet" href="../materiais/estilos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
@@ -34,9 +33,10 @@
         <li><a href="#escola">Escola</a></li>
         <li><a href="#cursos">Cursos</a></li>
         <li><a href="#recursos">Benefícios</a></li>
-        <li><a href="consulta.php">Consultas</a></li>
-        <li><a href="">Contacto</a></li>
-        <li><a href="cadastre.php" style="padding:9px; background:var(--footer); color:white; border-radius:5px;" onmousehover="mudar()">Inscreva-se</a></li>
+        <li><a href="consultas.php">Consultas</a></li>
+        <li><a href="">Confirmação</a></li>
+        <li><a href="https://wa.me/942252523">Contacto</a></li>
+        <li><a href="cadastre.php" style="padding:9px; background:var(--footer); color:white; border-radius:5px;">Inscreva-se</a></li>
     </nav>
 </section>
 
@@ -45,7 +45,7 @@
         <h1>FORMANDO O FUTURO COM<br> EXCELÊNCIA,<br>DEDICAÇÃO E <span>INOVAÇÃO</span></h1>
         <p>Na IMPGQ, acreditamos<br>no potencial de cada aluno para transformar<br>sonhos em grandes realizações</p><br>
         <article>
-            <a href="">CONHEÇA A ESCOLA</a>
+            <a href="#escola">CONHEÇA A ESCOLA</a>
             <a href="cadastre.php">INSCREVA-SE</a>
             
         </article>
@@ -69,10 +69,10 @@
           <li>Inovação constante</li>
             
         </ul>
-        <a href="">SABER MAIS SOBRE A ESCOLA</a>
+        <a href="#cursos">SABER MAIS SOBRE A ESCOLA</a>
     </section>
     <figure>
-        <img src="" alt="A escola">
+        <img src="../img/fundo_inicio.PNG" alt="Edifício do IMPGQ">
     </figure>
 
 
@@ -82,49 +82,49 @@
   <h2>Cursos que preparam para o futuro</h2>
   <section class="curso_element">
     <div>
-         <img src="" alt="" width="100%"
-        height="50%">
+         <img src="../img/01_informatica.png" alt="Laboratório de informática">
+      
       <h3>Tecnico de Informatica</h3> 
       
-      <a href="">Saiba mas</a>
+      <a href="">Saiba mais</a>
     </div>
     <div>
-        <img src="" alt="" width="inherit"
-        height="50%">
+        <img src="../img/02_informatica_de_gestao.png" alt="Informática de gestão">
+      
       <h3>Informatica de Gestão</h3> 
       
-      <a href="">Saiba mas</a>
+      <a href="">Saiba mais</a>
     </div><div>
-         <img src="" alt="" width="inherit"
-        height="50%">
+         <img src="../img/06_gestao_empresarial.png" alt="Gestão empresarial">
+      
       <h3>Gestão empresarial</h3> 
       
-      <a href="">Saiba mas</a>
+      <a href="">Saiba mais</a>
     </div><div>
-         <img src="" alt="" width=""
-        height="50%">
+         <img src="../img/05_contabilidade.png" alt="Contabilidade">
+      
       <h3>Contabilidade</h3> 
       
-      <a href="">Saiba mas</a>
+      <a href="">Saiba mais</a>
     </div>
     <div>
-         <img src="" alt="" width=""
-        height="50%">
+         <img src="../img/03_gestao_sistemas_informaticos.png" alt="Gestão de sistemas informáticos">
+      
       <h3>GSI</h3> 
       
-      <a href="">Saiba mas</a>
+      <a href="">Saiba mais</a>
     </div>
     <div>
-         <img src="" alt="" width=""
-        height="50%">
+         <img src="../img/04_recursos_humanos.png" alt="Recursos humanos">
+      
       <h3>recursos Humanos</h3> 
       
-      <a href="">Saiba mas</a>
+      <a href="">Saiba mais</a>
     </div> 
   </section>
 
 </section>
-<section class="recursos">
+<section class="recursos" id="recursos">
     <p>PORQUÊ ESCOLHER O IMPGQ?</p>
     <h3>Mais que ensino,formação para vida</h3>
 
@@ -179,20 +179,20 @@
   <h2>Estrutura moderna para um aprendizado completo</h2> 
   <div class="school_parties">
     <figure>
-        <img src="img/" alt="">
-        <figcaption>Piscina</figcaption>
-    </figure>
-    <figure>
-        <img src="img" alt="">
+        <img src="../img/IMG_E9387.JPG" alt="Alunos em atividade escolar">
         <figcaption>Sala de Aula</figcaption>
     </figure>
     <figure>
-        <img src="img/" alt="">
+        <img src="../img/IMG_E9389.JPG" alt="Espaço de trabalho e aprendizagem">
+        <figcaption>Espaço de aprendizagem</figcaption>
+    </figure>
+    <figure>
+        <img src="../img/inf4.JPG" alt="Laboratório de informática">
         <figcaption>Laboratorio</figcaption>
     </figure>
     <figure>
-        <img src="img" alt="">
-        <figcaption>Patio</figcaption>
+        <img src="../img/fundo_inicio.PNG" alt="Exterior da escola">
+        <figcaption>Exterior da escola</figcaption>
     </figure>
     
   </div> 
@@ -206,81 +206,7 @@
 
   </section>
 </section>
-<footer>
-    <section class="foot_container">
-        <section class="footer_child1">
-            
-        <h2>IMPGQ</h2>
-       <ul class="menu1">
-        <li>EXECELÊNCIA</li>
-        <li class="ter">DEDICAÇÃO</li>
-        <li class="ter">INOVAÇÃO</li>
-        </ul>
-        <P>Formando o futuro com Excelência,<br>dedicação e Inovação </P>
-        <article>
-          <a href=""> <i class="fa-brands fa-facebook"></i></a>
-          <a href=""> <i class="fa-brands fa-instagram"></i></a> 
-          <a href=""> <i class="fa-brands fa-whatsapp"></i></a>
-                 
-
-        </article>  
-    </section>
-    <section class="footer_child2">
-        <h3>Links rapidos</h3>
-        <ul>
-         <li>
-            <a href="">Inicio</a>
-        </li>
-        
-        <li>
-            <a href="">A escola</a>
-        </li>
-            
-        <li>
-            <a href="">Cursos</a>
-        </li>
-               
-        <li>
-            <a href="">Benefícios</a>
-        </li>
-        
-        <li>
-            <a href="https://wa.me/942252523">Contacto</a>
-        </li>
-        
-    </ul>
-    
-</section>
-    <section class="footer_child3">
-        <h3>contacto</h3>
-        <ul>
-         <li>
-            <a href="">9xx xxx xxx</a>
-        </li>
-        
-        <li>
-            <a href="">example@.com</a>
-        </li>
-            
-        <li>
-            <a href="">cacuaco, shalina</a>
-        </li>
-               
-        
-    </ul>
-    </section>
-    <section class="footer_4">
-        <h3>Horario de atendimento</h3>
-        <p>Segunda-Sexta: 7h30-17h00</p>
-        <p>Sabado:8h00-11h00</p>
-    </section>
-    
-
-    </section>
-    <p class="slr">© 2026 IMPGQ-Todos os direitos reservados</p>
-    
-    
-</footer>
+<?php include("../reutilizaveis/footer.php"); ?>
  <script src="../script/script.js"></script>
 </body>
 </html>

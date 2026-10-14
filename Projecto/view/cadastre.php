@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Inscrição — IMPGQ</title>
     <link rel="stylesheet" href="../materiais/estilos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
@@ -25,23 +25,23 @@
           </div>  
         </article>
         
-        <label for="nome_completo" style="text-align: left !important; width:100%;">Nome Completo:</label>
-        <input type="text" value="" name="nome_completo" placeholder="Nome Completo" required>
+        <label for="nome_completo" class="label-nome">Nome completo:</label>
+        <input type="text" id="nome_completo" name="nome_completo" placeholder="Nome completo" autocomplete="name" required>
         <article class="coluna">
             <label for="telefone">telefone<br>
-                <input type="tel" id="telefone" name="telefone" placeholder="Ex: 923 000 000" pattern="[0-9 ]{9,12}" minlength="9" maxlength="12" required>
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="Ex: 923 000 000" pattern="[0-9 ]{9,12}" minlength="9" maxlength="12" required>
             </label>
             
         
         <label for="numero_bi">Numero do BI:<br>
-            <input type="text" maxLength="14" minLength="14" placeholder="Ex: 000123456LA041" name="nUmero_BI"  required>
+            <input type="text" id="numero_bi" maxlength="14" minlength="14" placeholder="Ex.: 000123456LA041" name="nUmero_BI" autocomplete="off" required>
         </label>
          <label for="morada">Morada:<br>
             <input type="text" value="" name="morada" placeholder="morada" required id="morada">
         </label>
         
         <label for="data_nascimento">Data de nascimento:<br>
-            <input type="date" name="data_nascimento" id="data" placeholder="Data de nascimento" required>
+            <input type="date" name="data_nascimento" id="data_nascimento" placeholder="Data de nascimento" required>
         </label>
         
         <label for="curso">Curso:<br>
@@ -79,13 +79,13 @@
         </article>
          <label for="foto">
             <i class="fa fa-file" style="font-size:14px; padding:2px;"></i>
-            <p> Clique para enviar o certificado</p>
-            <input type="file" name="numero_foto" acept=".jpg.jpeg.png" required hidden style="text-align:center;" id="foto">
+            <p>Clique para enviar a fotografia</p>
+            <input type="file" name="numero_foto" accept=".jpg,.jpeg,.png" required hidden id="foto">
         </label><br> 
         <article class="form_btn">
             <button type="submit"> Finalizar inscrição</button>
         </article>
-    </form><br><br>  
+    </form><br>
       <?php include("../reutilizaveis/footer.php")?>
 
     <script src="../script/script.js"></script>
