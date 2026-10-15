@@ -42,8 +42,26 @@
           da sua candidatura de forma rápida e simples.
         </p>
       </section>
+<?php if (($_GET["erro"] ?? "") === "nao_encontrado"): ?>
 
-      <form class="consulta-form" id="formConsulta">
+    <div class="card-erro" id="cardErro">
+        <h3>Aluno não encontrado!</h3>
+
+        <p>
+            Não encontrámos nenhum aluno com os dados introduzidos.
+        </p>
+
+        <button type="button" onclick="fecharCard()">
+            Fechar
+        </button>
+    </div>
+
+<?php endif; ?>
+
+      <form class="consulta-form"
+      id="formConsulta"
+      action="../connect/consultar.php"
+      method="POST">
         <label class="campo-pesquisa" for="identificador">
         <i class="fa-regular fa-user" aria-hidden="true"></i>
       <input id="identificador" name="identificador" type="text" placeholder="Introduza o número da sua ficha para ser consultada..." required>
