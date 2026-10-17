@@ -55,9 +55,8 @@
             Fechar
         </button>
     </div>
-
+    
 <?php endif; ?>
-
       <form class="consulta-form"
       id="formConsulta"
       action="../connect/consultar.php"

@@ -1,7 +1,3 @@
-
-<style>
-  
-</style>
 <header class="header header-cadastre">
   <a class="marca" href="Home.php" aria-label="Página inicial do IMPGQ">
     <img src="../img/logo.jpeg" alt="Logótipo do IMPGQ" width="58" height="58">

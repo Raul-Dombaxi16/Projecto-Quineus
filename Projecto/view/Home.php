@@ -34,7 +34,7 @@
         <li><a href="#cursos">Cursos</a></li>
         <li><a href="#recursos">Benefícios</a></li>
         <li><a href="consultas.php">Consultas</a></li>
-        <li><a href="">Confirmação</a></li>
+        <li><a href="confirmacao.php">Confirmação</a></li>
         <li><a href="https://wa.me/942252523">Contacto</a></li>
         <li><a href="cadastre.php" style="padding:9px; background:var(--footer); color:white; border-radius:5px;">Inscreva-se</a></li>
     </nav>
@@ -179,20 +179,20 @@
   <h2>Estrutura moderna para um aprendizado completo</h2> 
   <div class="school_parties">
     <figure>
-        <img src="../img/IMG_E9387.JPG" alt="Alunos em atividade escolar">
+        <img src="../img/IMG_E9387.JPG" >
         <figcaption>Sala de Aula</figcaption>
     </figure>
     <figure>
-        <img src="../img/IMG_E9389.JPG" alt="Espaço de trabalho e aprendizagem">
-        <figcaption>Espaço de aprendizagem</figcaption>
+        <img src="../img/IMG_E9389.JPG" >
+        <figcaption>Pátio</figcaption>
     </figure>
     <figure>
-        <img src="../img/inf4.JPG" alt="Laboratório de informática">
+        <img src="../img/inf4.JPG" >
         <figcaption>Laboratorio</figcaption>
     </figure>
     <figure>
-        <img src="../img/fundo_inicio.PNG" alt="Exterior da escola">
-        <figcaption>Exterior da escola</figcaption>
+        <img src="" >
+        <figcaption>Piscina</figcaption>
     </figure>
     
   </div> 

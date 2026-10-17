@@ -1746,3 +1746,15 @@ a { color: #e6edf7; text-decoration: none; }
     color: white;
     cursor: pointer;
 }
+/* confirmacao */
+#titleheader {
+    margin-bottom: 25px;
+    color: #1e67b3;
+    margin-left: 550px;
+    align-items: center;
+    justify-content: center;
+}
+#slogan {
+        margin-bottom: 15px;
+     margin-left: 420px;
+}
