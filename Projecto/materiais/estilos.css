@@ -1758,3 +1758,175 @@ a { color: #e6edf7; text-decoration: none; }
         margin-bottom: 15px;
      margin-left: 420px;
 }
+@media (min-width: 1350px) {
+    /* ===== PÁGINA INICIAL (Home) ===== */
+    .initial .cabecalho {
+        padding: 16px 50px;
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 30px;
+    }
+    .initial .titulo h1 {
+        font-size: 26px;
+    }
+    .navegar {
+        gap: 20px;
+    }
+    .navegar a {
+        font-size: 15px;
+        padding: 9px 12px;
+    }
+    .initial .inicio {
+        min-height: 620px;
+        padding: 60px 10% 40px;
+    }
+    section[class*="inicio secao"] {
+        padding-left: 8%;
+    }
+    section[class*="inicio secao"] h1 {
+        font-size: 52px;
+        line-height: 1.15;
+    }
+    section[class*="inicio secao"] p {
+        font-size: 18px;
+        max-width: 600px;
+    }
+    .inicio a:first-of-type,
+    .inicio a:last-of-type {
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+
+    section[class="A_escola"] {
+        max-width: 1450px;
+        margin: 0 auto;
+        padding: 100px 8%;
+        gap: 60px;
+    }
+    section[class="A_escola"] > section h2 {
+        font-size: 32px;
+    }
+    section[class="A_escola"] > section p {
+        font-size: 16px;
+    }
+
+    section[class="principais cursos"] {
+        padding: 70px 5% 40px;
+    }
+    section[class="curso_element"] {
+        max-width: 1350px;
+        margin: 0 auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+    }
+    section.curso_element div {
+        min-height: 380px;
+    }
+    section.curso_element div h3 {
+        font-size: 20px;
+    }
+
+    section[class="recursos"] {
+        padding: 70px 40px;
+    }
+    div[class="recursos"] {
+        max-width: 1350px;
+        gap: 20px;
+    }
+    section[class="recursos"] article h4 {
+        font-size: 16px;
+    }
+    section[class="recursos"] article p {
+        font-size: 13px;
+    }
+
+    div[class="school_parties"] {
+        max-width: 1350px;
+        height: 280px;
+        gap: 20px;
+    }
+    div[class="school_parties"] figure {
+        height: 280px;
+    }
+    div[class="school_parties"] figure figcaption {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    section[class="pré_footer"] {
+        max-width: 1250px;
+        padding: 40px 50px;
+        margin: 20px auto 40px;
+    }
+    section[class="pré_footer"] article h2 {
+        font-size: 32px;
+    }
+    section[class="pré_footer"] article p {
+        font-size: 15px;
+    }
+
+    .foot_container {
+        max-width: 1400px;
+        gap: 50px;
+    }
+    footer {
+        padding: 55px 5% 25px;
+    }
+
+    /* ===== PÁGINA DE CADASTRO / INSCRIÇÃO ===== */
+    .header-cadastre {
+        max-width: 1250px;
+        padding: 14px 40px;
+    }
+    .cadastre {
+        padding: 40px 40px 60px;
+    }
+    .cadastre form {
+        width: min(100%, 1050px);
+        padding: 40px 50px;
+    }
+    .cadastre form h1 {
+        font-size: 28px;
+    }
+    .cadastre .coluna {
+        gap: 22px;
+    }
+    .cadastre input,
+    .cadastre select {
+        min-height: 46px;
+        font-size: 15px;
+    }
+
+    /* ===== PÁGINA DE CONSULTAS ===== */
+    .consultas .header {
+        padding: 16px 6%;
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .consultas .navegacao {
+        gap: 36px;
+    }
+    .consultas .navegacao a {
+        font-size: 15px;
+    }
+    .consultas .consultas-container {
+        max-width: 1250px;
+        padding-top: 70px;
+    }
+    .consultas .consultas-hero h1 {
+        font-size: 42px;
+    }
+    .consultas .opcoes-consulta {
+        gap: 24px;
+    }
+    .consultas .footer-conteudo {
+        max-width: 1350px;
+    }
+
+    /* ===== GERAL ===== */
+    body {
+        font-size: 16px;
+    }
+}
