@@ -234,20 +234,21 @@ section[class="A_escola"] a::after {
     margin-left: 6px;
     font-size: 12px;
 }
-section[class="A_escola"] figure {
+section[class="video_cont"] {
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-section[class="A_escola"] img {
+section[class="A_escola"] video {
     width: 100%;
     max-width: 550px;
     height: 350px;
     object-fit: cover;
     border: 1px solid black;
     border-radius: 10px;
+    overflow:hidden;
 }
 
 section[class="principais cursos"] {

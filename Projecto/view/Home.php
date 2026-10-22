@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IMPGQ — Página inicial</title>
+    <title>Instituo Politecnico Médio Quineus — Página inicial</title>
+       <meta name="description" content="Venha conhecer o IPMQ conheça a nossa escola, e tenha privilégio de fazer parte da nossa história.">
+  
     <link rel="stylesheet" href="../materiais/estilos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
@@ -71,9 +73,14 @@
         </ul>
         <a href="#cursos">SABER MAIS SOBRE A ESCOLA</a>
     </section>
-    <figure>
-        <img src="../img/fundo_inicio.PNG" alt="Edifício do IMPGQ">
-    </figure>
+    <section class="video_cont">
+        <video 
+        src="../img/teste.mp4"
+        controls
+        autoplay
+        poster="../img/Poster.png" 
+        ></video>
+</section>
 
 
 </section>
