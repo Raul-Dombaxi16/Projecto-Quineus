@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Consultas — IMPGQ</title>
+  <title>Consultas — IMPPQ</title>
 
   <link rel="stylesheet" href="../materiais/estilos.css">
   <link rel="stylesheet"
@@ -12,22 +12,7 @@
 </head>
 
 <body class="consultas">
-  <header class="header">
-    <a class="marca" href="Home.php" aria-label="Página inicial do IMPGQ">
-      
-      <img src="../img/logo.jpeg" >
-      <div class="marca-texto">
-        <h2>IMPGQ</h2>
-        <p>EXCELÊNCIA&nbsp; DEDICAÇÃO&nbsp; INOVAÇÃO</p>
-      </div>
-    </a>
-
-    <nav class="navegacao" >
-      <a class="ativo" href="cadastre.php">Cadastre</a>
-      <a href="https://wa.me/942252523">Contacto</a>
-      <a class="inicio" href="Home.php">início</a>
-    </nav>
-  </header>
+  <?php include("../reutilizaveis/cabecalho.php"); ?>
 
   <main>
     <div class="consultas-container">
@@ -36,7 +21,7 @@
           <i class="fa-solid fa-file-circle-check"></i>
         </div>
 
-        <h1>Consultas do I.M.P.G.Q</h1>
+        <h1>Consultas do I.M.P.P.Q</h1>
         <p>
           Consulte a sua ficha de inscrição e acompanhe o estado
           da sua candidatura de forma rápida e simples.

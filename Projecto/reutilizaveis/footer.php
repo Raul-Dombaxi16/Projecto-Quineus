@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="foot_container">
     <section class="footer_child1">
-      <h2>IMPGQ</h2>
+      <h2>IMPPQ</h2>
       <ul class="menu1">
         <li>EXCELÊNCIA</li>
         <li class="ter">DEDICAÇÃO</li>
@@ -39,5 +39,5 @@
       <p>Sábado: 8h00–11h00</p>
     </section>
   </div>
-  <p class="slr">© 2026 IMPGQ — Todos os direitos reservados</p>
+  <p class="slr">© 2026 IMPPQ — Todos os direitos reservados</p>
 </footer>

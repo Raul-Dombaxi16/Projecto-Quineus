@@ -4,13 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscrição — IMPGQ</title>
+    <title>Inscrição — IMPPQ</title>
     <link rel="stylesheet" href="../materiais/estilos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body class="cadastre">
-    <?php include("../reutilizaveis/cabecalho.php")?>
-    <header>
+
+    <?php include("../reutilizaveis/cabecalho.php"); ?>
+
+    <header class="cabecalho-inscricao">
         <h1>Cadastre-se</h1>
         <h2>Faça parte da nossa escola e construa o seu futuro!</h2>
         <p>Preencha os dados abaixo para realizar a sua inscrição</p>

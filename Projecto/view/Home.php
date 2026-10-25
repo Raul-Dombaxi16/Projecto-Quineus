@@ -16,9 +16,9 @@
 <body class="initial">
  <section class="cabecalho">
     <section class="t_E">
-        <img src="../img/logo.jpeg" alt="logo" width="70px" height="50px" style="border-radius: 6px; margin-right: 16px;">
+        <img src="../img/logo.png" alt="logo" width="70px" height="50px" style="border-radius: 6px; margin-right: 16px;  object-fit: contain;">
       <section class="titulo">
-        <h1>IMPGQ</h1>
+        <h1>IMPPQ</h1>
         <ul class="menu1">
             <li>EXECELÊNCIA</li>
             <li>DEDICAÇÃO</li>
@@ -56,11 +56,11 @@
 </section>
 <section class="A_escola" id="escola">
     <section>
-        <h3>SOBRE O IMPGQ</h3>
+        <h3>SOBRE O IMPPQ</h3>
         <h2>
           Excelência na formação <br> para um futuro melhorar  
         </h2>
-        <p>A IMPGQ é uma instituição comprometida com a formação integral dos seus alunos, promovendo ensino de qualidade, valores éticos e desenvolvimento de competências para enfrentar os desafios do futuro.
+        <p>A <abbr title="Instituto Médio Politécnico Privado Quineus">IMPPQ</abbr> é uma instituição comprometida com a formação integral dos seus alunos, promovendo ensino de qualidade, valores éticos e desenvolvimento de competências para enfrentar os desafios do futuro.
 
         </p><br>
         <ul>
@@ -75,10 +75,12 @@
     </section>
     <section class="video_cont">
         <video 
-        src="../img/teste.mp4"
+        src=""
         controls
         autoplay
-        poster="../img/Poster.png" 
+        poster=""
+        aria-label="Video da pagina inicial"
+        alt="video" 
         ></video>
 </section>
 
@@ -132,7 +134,7 @@
 
 </section>
 <section class="recursos" id="recursos">
-    <p>PORQUÊ ESCOLHER O IMPGQ?</p>
+    <p>PORQUÊ ESCOLHER O IMPPQ?</p>
     <h3>Mais que ensino,formação para vida</h3>
 
     <div class="recursos">
@@ -207,7 +209,7 @@
     <i class="fa-solid fa-graduation-cap"></i>
     <article>
         <h2>PRONTO PARA CONSTRUIR SEU <span>FUTURO</span></h2>
-        <p>Faça parte da comunidade IMPGQ e transforme o seu potencial em grandes conquistas?</p>
+        <p>Faça parte da comunidade IMPPQ e transforme o seu potencial em grandes conquistas?</p>
     </article>
     <a href="cadastre.php">Inscreva-se já <i class="fa-solid fa-user-tie"></i></a>
 

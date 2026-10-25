@@ -1043,22 +1043,6 @@ section[class="footer_child1"] .menu1 li {
 
 /* CABEÇALHO */
 
-.consultas .header {
-    width: 100%;
-    min-height: 82px;
-    box-sizing: border-box;
-    padding: 12px 4%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    position: relative;
-    background: var(--branco);
-    border-bottom: 1px solid var(--borda);
-    position:fixed;
-
-}
-
 .consultas .marca {
     display: flex;
     align-items: center;
@@ -1370,12 +1354,8 @@ section[class="footer_child1"] .menu1 li {
 /* TABLETS */
 
 @media (max-width: 800px) {
-    .consultas .header {
-        padding: 12px 5%;
-        gap: 15px;
-    }
 
-    .consultas .navegacao {
+.consultas .navegacao {
         gap: 15px;
     }
 
@@ -1403,13 +1383,8 @@ section[class="footer_child1"] .menu1 li {
 /* TELEMÓVEIS */
 
 @media (max-width: 600px) {
-    .consultas .header {
-        min-height: auto;
-        padding: 12px 16px;
-        flex-wrap: wrap;
-    }
 
-    .consultas .marca img {
+.consultas .marca img {
         width: 46px;
         height: 46px;
     }
@@ -1532,6 +1507,76 @@ section[class="footer_child1"] .menu1 li {
 html { width: 100%; max-width: 100%; }
 body { width: 100%; max-width: 100%; overflow-x: clip; }
 
+
+/* Cabeçalho partilhado por consultas, inscrição e confirmação */
+.cabecalho-partilhado {
+  width: 100%;
+  min-height: 82px;
+  padding: 12px clamp(16px, 4%, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #082c5c;
+  border-bottom: 1px solid #163f70;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1000;
+}
+.cabecalho-partilhado .marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #f5f8ff;
+  text-decoration: none;
+}
+.cabecalho-partilhado .marca img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.cabecalho-partilhado .marca-texto { min-width: 0; }
+.cabecalho-partilhado .marca-texto h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  color: inherit;
+}
+.cabecalho-partilhado .marca-texto p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  letter-spacing: .3px;
+  color: #dbe7f5;
+}
+.cabecalho-partilhado .navegacao {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 26px);
+}
+.cabecalho-partilhado .navegacao a {
+  color: #f5f8ff;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.cabecalho-partilhado .navegacao a:hover { color: #b8d8ff; }
+
+@media (max-width: 700px) {
+  .cabecalho-partilhado {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .cabecalho-partilhado .marca { justify-content: center; }
+  .cabecalho-partilhado .navegacao { justify-content: center; gap: 10px 16px; }
+  .cabecalho-partilhado .navegacao a { font-size: 13px; }
+}
+
 /* Cabeçalho da página inicial */
 .initial .cabecalho {
   position: sticky;
@@ -1555,35 +1600,20 @@ body { width: 100%; max-width: 100%; overflow-x: clip; }
 .initial .school_parties figure { min-width: 0; }
 .initial .foot_container { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
 
-.header-cadastre {
-  width: 100%;
-  max-width: 1200px;
-  min-height: 76px;
-  margin: -30px auto 28px;
-  padding: 12px clamp(12px, 3vw, 28px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  background: var(--branco, #fff);
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 3px 14px rgba(6, 42, 90, .08);
-}
-.header-cadastre .marca { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--footer); text-decoration: none; }
-.header-cadastre .marca img { display: block; width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; }
-.header-cadastre .marca-texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.header-cadastre .marca-texto strong { font-size: 22px; line-height: 1.1; }
-.header-cadastre .marca-texto small { font-size: 9px; letter-spacing: .25px; }
-.header-cadastre .navegacao { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: clamp(10px, 2vw, 24px); }
-.header-cadastre .navegacao a { color: var(--text_p); text-decoration: none; font-size: 14px; }
-.header-cadastre .navegacao a:hover { color: var(--destaques); }
+
+
+
+
+
+
+
 
 /* Inscrição */
 .cadastre { padding: 30px clamp(10px, 3vw, 28px) 48px; }
-.cadastre > header:not(.header) { width: min(100%, 900px); margin: 0 auto 24px; text-align: center; }
-.cadastre > header:not(.header) h1 { color: var(--footer); font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin-bottom: 8px; }
-.cadastre > header:not(.header) h2 { color: var(--secoges_p); font-size: clamp(16px, 2.5vw, 21px); line-height: 1.4; margin-bottom: 8px; }
-.cadastre > header:not(.header) p { color: var(--text_sec); font-size: 14px; line-height: 1.5; }
+.cadastre > header.cabecalho-inscricao { width: min(100%, 900px); margin: 0 auto 24px; text-align: center; }
+.cadastre > header.cabecalho-inscricao h1 { color: var(--footer); font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin-bottom: 8px; }
+.cadastre > header.cabecalho-inscricao h2 { color: var(--secoges_p); font-size: clamp(16px, 2.5vw, 21px); line-height: 1.4; margin-bottom: 8px; }
+.cadastre > header.cabecalho-inscricao p { color: var(--text_sec); font-size: 14px; line-height: 1.5; }
 .cadastre form { width: min(100%, 900px); min-width: 0; margin: 0 auto; padding: clamp(16px, 3vw, 30px); }
 .cadastre form > article:first-child { margin-bottom: 22px; }
 .cadastre .label-nome { display: block; margin-bottom: 6px; }
@@ -1596,7 +1626,7 @@ body { width: 100%; max-width: 100%; overflow-x: clip; }
 .cadastre button[type="submit"] { width: min(100%, 320px); max-width: 100%; }
 
 /* Consultas: evita que o cabeçalho fixo cubra o conteúdo. */
-.consultas .header { position: sticky; top: 0; z-index: 1000; }
+
 .consultas main { min-width: 0; }
 .consultas .consultas-container { width: 100%; min-width: 0; padding-top: 20px; }
 .consultas .consulta-form { min-width: 0; }
@@ -1677,13 +1707,7 @@ a { color: #e6edf7; text-decoration: none; }
 
   .initial .pré_footer { width: 100%; padding: 22px 16px; flex-direction: column; text-align: center; gap: 16px; }
 
-  .header-cadastre { margin: -30px -0px 24px; flex-direction: column; align-items: stretch; border-radius: 0 0 10px 10px; }
 
-  .header-cadastre .marca { justify-content: center; }
-
-  .header-cadastre .navegacao { justify-content: center; gap: 16px; }
-
-  .header-cadastre .navegacao a { font-size: 13px; }
 
   .cadastre { padding-left: 10px; padding-right: 10px; }
 
@@ -1691,9 +1715,7 @@ a { color: #e6edf7; text-decoration: none; }
 
   .cadastre .coluna { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
-  .consultas .header { gap: 12px; }
-
-  .consultas .navegacao { justify-content: center; flex-wrap: wrap; gap: 10px 16px; }
+.consultas .navegacao { justify-content: center; flex-wrap: wrap; gap: 10px 16px; }
 
   .consultas .consultas-hero h1 { font-size: clamp(25px, 7vw, 32px); }
 
@@ -1876,11 +1898,8 @@ a { color: #e6edf7; text-decoration: none; }
     }
 
     /* ===== PÁGINA DE CADASTRO / INSCRIÇÃO ===== */
-    .header-cadastre {
-        max-width: 1250px;
-        padding: 14px 40px;
-    }
-    .cadastre {
+
+.cadastre {
         padding: 40px 40px 60px;
     }
     .cadastre form {
@@ -1900,13 +1919,8 @@ a { color: #e6edf7; text-decoration: none; }
     }
 
     /* ===== PÁGINA DE CONSULTAS ===== */
-    .consultas .header {
-        padding: 16px 6%;
-        max-width: 1600px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .consultas .navegacao {
+
+.consultas .navegacao {
         gap: 36px;
     }
     .consultas .navegacao a {
@@ -1929,5 +1943,424 @@ a { color: #e6edf7; text-decoration: none; }
     /* ===== GERAL ===== */
     body {
         font-size: 16px;
+    }
+}
+
+/* ==============================
+   PÁGINA DE CONFIRMAÇÃO
+============================== */
+
+#confirmacao,
+#confirmacao * {
+    box-sizing: border-box;
+}
+
+#confirmacao {
+    --azul: #082c5c;
+    --azul-claro: #eaf4ff;
+    --branco: #ffffff;
+    --fundo: #f5f7fb;
+    --texto: #334155;
+    --texto-claro: #64748b;
+    --borda: #dbe3ef;
+    --verde: #0b7a58;
+
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+#confirmacao h1,
+#confirmacao h2,
+#confirmacao h3,
+#confirmacao p {
+    margin-top: 0;
+}
+
+#confirmacao a {
+    text-decoration: none;
+}
+
+/* CABEÇALHO */
+
+/* Cabeçalho carregado pelo include reutilizaveis/cabecalho.php. */
+
+/* CONTEÚDO PRINCIPAL */
+
+#confirmacao .principal {
+    width: min(680px, 92%);
+    margin: 0 auto;
+    padding: 25px 0 40px;
+    flex: 1;
+}
+
+/* CAMINHO DE NAVEGAÇÃO */
+
+#confirmacao .caminho {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: var(--texto-claro);
+    font-size: 13px;
+}
+
+#confirmacao .caminho a {
+    color: var(--azul);
+}
+
+/* INTRODUÇÃO */
+
+#confirmacao .introducao {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+#confirmacao .icone-principal {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e0eaf8;
+    font-size: 30px;
+}
+
+#confirmacao .introducao h1 {
+    margin-bottom: 10px;
+    color: var(--azul);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+#confirmacao .introducao p {
+    max-width: 530px;
+    margin: 0 auto;
+    color: #526176;
+    font-size: 15px;
+}
+
+/* CARTÃO */
+
+#confirmacao .cartao {
+    padding: 30px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+    box-shadow: 0 5px 20px rgb(15 23 42 / 5%);
+}
+
+/* TÍTULOS DAS SECÇÕES */
+
+#confirmacao .titulo-seccao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+#confirmacao .icone-seccao {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--azul-claro);
+    font-size: 21px;
+}
+
+#confirmacao .titulo-seccao h2 {
+    margin-bottom: 0;
+    color: var(--azul);
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+#confirmacao .titulo-seccao p {
+    margin-bottom: 0;
+    color: var(--texto-claro);
+    font-size: 13px;
+}
+
+/* CAMPOS */
+
+#confirmacao .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+#confirmacao .campo label {
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#confirmacao .campo input,
+#confirmacao .campo select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: var(--branco);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#confirmacao .campo input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+    cursor: default;
+}
+
+#confirmacao .campo input:focus,
+#confirmacao .campo select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+#confirmacao .campos-duplos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#confirmacao .separador {
+    height: 1px;
+    margin: 8px 0 25px;
+    background: #e2e8f0;
+}
+
+/* AVISO */
+
+#confirmacao .aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 25px 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--azul-claro);
+}
+
+#confirmacao .aviso-icone {
+    color: #1556a6;
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+#confirmacao .aviso h3 {
+    margin-bottom: 5px;
+    color: #164477;
+    font-size: 14px;
+}
+
+#confirmacao .aviso p {
+    margin-bottom: 0;
+    color: #164477;
+    font-size: 13px;
+}
+
+/* BOTÃO */
+
+#confirmacao .botao-confirmar {
+    width: 100%;
+    min-height: 50px;
+    border: none;
+    border-radius: 7px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#confirmacao .botao-confirmar:hover {
+    background: #10427e;
+}
+
+#confirmacao .botao-confirmar:active {
+    transform: scale(0.99);
+}
+
+#confirmacao .botao-confirmar:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+#confirmacao .nota {
+    margin: 13px 0 0;
+    color: var(--texto-claro);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* SEGURANÇA */
+
+#confirmacao .seguranca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    text-align: center;
+}
+
+#confirmacao .seguranca span {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+#confirmacao .seguranca p {
+    margin-bottom: 0;
+    color: var(--texto-claro);
+    font-size: 12px;
+}
+
+/* RODAPÉ */
+
+#confirmacao .rodape {
+    padding: 20px 4%;
+    background: var(--azul);
+    color: var(--branco);
+    text-align: center;
+}
+
+#confirmacao .rodape p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE: TABLETS E TELEMÓVEIS */
+
+@media (max-width: 600px) {
+    #confirmacao .marca img {
+        width: 48px;
+        height: 48px;
+    }
+
+    #confirmacao .marca-texto h2 {
+        font-size: 19px;
+    }
+
+    #confirmacao .navegacao {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    #confirmacao .navegacao a {
+        font-size: 13px;
+    }
+
+    #confirmacao .principal {
+        padding-top: 20px;
+    }
+
+    #confirmacao .introducao h1 {
+        font-size: 25px;
+    }
+
+    #confirmacao .introducao p {
+        font-size: 14px;
+    }
+
+    #confirmacao .cartao {
+        padding: 20px 16px;
+    }
+
+    #confirmacao .campos-duplos {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #confirmacao .titulo-seccao h2 {
+        font-size: 16px;
+    }
+
+    #confirmacao .aviso {
+        padding: 13px;
+    }
+}
+
+/* ECRÃS MUITO PEQUENOS */
+
+@media (max-width: 350px) {
+    #confirmacao .navegacao {
+        gap: 10px;
+    }
+
+    #confirmacao .cartao {
+        padding: 16px 12px;
+    }
+
+    #confirmacao .introducao h1 {
+        font-size: 22px;
+    }
+}
+
+/* Ajustes do cabeçalho partilhado: fixo em ecrãs grandes */
+@media (min-width: 1024px) {
+    .cabecalho-partilhado {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    body.cadastre,
+    body.consultas,
+    body:has(#confirmacao) {
+        padding-top: 106px;
+    }
+}
+
+/* Navegação do cabeçalho em telemóveis: três colunas */
+@media (max-width: 700px) {
+    .cabecalho-partilhado {
+        position: relative;
+    }
+
+    .cabecalho-partilhado .navegacao {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        justify-content: initial;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .cabecalho-partilhado .navegacao a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 0;
+        padding: 9px 4px;
+        text-align: center;
+        white-space: normal;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+}
+
+@media (max-width: 350px) {
+    .cabecalho-partilhado .navegacao a {
+        font-size: 11px;
+        padding: 8px 2px;
     }
 }

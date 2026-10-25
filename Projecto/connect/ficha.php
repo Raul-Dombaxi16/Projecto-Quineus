@@ -41,11 +41,11 @@ if (!$estudante) {
 // 2. CONFIGURAÇÕES DA ESCOLA
 // ============================================
 
-$nome_escola = 'Instituto Médio Privado de Gestão Quineus';
-$sigla_escola = 'I.M.P.G.Q.';
+$nome_escola = 'Instituto Médio Politécnico Privado  Quineus';
+$sigla_escola = 'I.M.P.P.Q.';
 $iban_escola = 'AO06 0040 0000 1234 5678 9012 3';
 
-$caminho_logo = __DIR__ . '/../img/logo.jpeg';
+$caminho_logo = __DIR__ . '/../img/logo.png';
 
 // Cores
 define('AZUL', [24, 54, 82]);
@@ -378,100 +378,6 @@ linhaTabela(
     'Curso pretendido:',
     $estudante['curso'] ?? ''
 );
-
-// ============================================
-// 10. VALIDAÇÃO E EXIBIÇÃO DA FOTOGRAFIA
-// ============================================
-
-// tituloSecao($pdf, '03. CERTIFICADO DE HABILITAÇÕES');
-
-// $caminho_foto = $estudante['caminho_foto'] ?? '';
-// $foto_real = '';
-
-// if ($caminho_foto !== '') {
-//     $candidatos = [
-//         $caminho_foto,
-//         __DIR__ . '/../' . ltrim($caminho_foto, '/\\')
-//     ];
-
-//     foreach ($candidatos as $candidato) {
-//         if (is_file($candidato)) {
-//             $info = @getimagesize($candidato);
-
-//             if ($info !== false) {
-//                 $tipos_permitidos = [
-//                     IMAGETYPE_JPEG,
-//                     IMAGETYPE_PNG,
-//                     IMAGETYPE_GIF
-//                 ];
-
-//                 if (in_array($info[2], $tipos_permitidos, true)) {
-//                     $foto_real = $candidato;
-//                     break;
-//                 }
-//             }
-//         }
-//     }
-// }
-
-// if ($foto_real !== '') {
-//     $info_imagem = getimagesize($foto_real);
-
-//     $largura_px = $info_imagem[0];
-//     $altura_px = $info_imagem[1];
-
-//     $yFoto = $pdf->GetY();
-
-//     // Fotografia no lado direito
-//     $pdf->SetDrawColor(24, 54, 82);
-//     $pdf->Rect(160, $yFoto, 30, 35);
-
-//     $pdf->Image(
-//         $foto_real,
-//         161,
-//         $yFoto + 1,
-//         28,
-//         33
-//     );
-
-//     $pdf->SetXY(12, $yFoto + 3);
-//     $pdf->SetFont('Arial', '', 9);
-//     $pdf->SetTextColor(45, 55, 65);
-
-//     if ($largura_px >= 200 && $altura_px >= 200) {
-//         $mensagem_foto =
-//             "Imagem validada com sucesso.\n" .
-//             "Dimensões: {$largura_px} x {$altura_px} pixels.";
-
-//         $pdf->SetTextColor(0, 110, 65);
-//     } else {
-//         // $mensagem_foto =
-//         //     "Imagem com dimensões reduzidas.\n" .
-//         //     "Dimensões: {$largura_px} x {$altura_px} pixels.\n" .
-//         //     "Mínimo recomendado: 200 x 200 pixels.";
-
-//         $pdf->SetTextColor(170, 70, 50);
-//     }
-
-//     $pdf->MultiCell(
-//         140, 7,
-//         textoPDF($mensagem_foto),
-//         0, 'L'
-//     );
-
-//     $pdf->SetY($yFoto + 39);
-// } else {
-//     $pdf->SetFont('Arial', 'I', 10);
-//     $pdf->SetTextColor(170, 70, 50);
-
-//     $pdf->Cell(
-//         186, 8,
-//         textoPDF('Nenhuma imagem válida foi encontrada.'),
-//         0, 1, 'L'
-//     );
-// }
-
-// $pdf->SetTextColor(45, 55, 65);
 
 // ============================================
 // 11. DECLARAÇÃO
