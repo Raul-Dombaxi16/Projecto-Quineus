@@ -74,14 +74,25 @@
         <a href="#cursos">SABER MAIS SOBRE A ESCOLA</a>
     </section>
     <section class="video_cont">
-        <video 
-        src=""
+        <video style="
+    object-position: center;"
+        src="../img/ju.MP4"
         controls
         autoplay
-        poster=""
         aria-label="Video da pagina inicial"
         alt="video" 
-        ></video>
+        
+        
+        >
+
+        <track
+    src="captions.vtt"
+    kind="captions"
+    srclang="en"
+    label="English"
+  />
+        
+    </video>
 </section>
 
 
