@@ -39,5 +39,5 @@
       <p>Sábado: 8h00–11h00</p>
     </section>
   </div>
-  <p class="slr">© 2026 IMPPQ — Todos os direitos reservados</p>
+  <p class="slr">© <span id="current-year"></span> IMPPQ — Todos os direitos reservados</p>
 </footer>

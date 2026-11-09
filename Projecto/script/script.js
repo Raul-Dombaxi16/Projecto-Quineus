@@ -13,3 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
         history.replaceState(null, "", window.location.pathname);
     }
 });
+
+let ano=document.querySelector("#current-year")
+let now= new Date()
+
+ano.textContent=now.getFullYear()
