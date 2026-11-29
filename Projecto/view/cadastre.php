@@ -78,6 +78,10 @@
         </select>
         
         </label>
+        <label for="pagamento">Pagamento: <br>
+         <input type="text" id="payment" name="pagamento" placeholder="">
+
+        </label>
         </article>
          <label for="foto">
             <i class="fa fa-file" style="font-size:14px; padding:2px;"></i>

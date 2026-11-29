@@ -1781,171 +1781,258 @@ a { color: #e6edf7; text-decoration: none; }
         margin-bottom: 15px;
      margin-left: 420px;
 }
+/* =========================================
+   TELAS GRANDES E MUITO GRANDES
+   A partir de 1350px
+========================================= */
+
 @media (min-width: 1350px) {
-    /* ===== PÁGINA INICIAL (Home) ===== */
+
+    /* =========================
+       HEADER
+    ========================= */
+
     .initial .cabecalho {
-        padding: 16px 50px;
-        max-width: 1600px;
-        margin-left: auto;
-        margin-right: auto;
-        gap: 30px;
+        width: 100%;
+        max-width: none;
+        padding: 14px 6%;
+        min-height: 85px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
-    .initial .titulo h1 {
-        font-size: 26px;
+
+    .t_E {
+        gap: 12px;
     }
+
+    .t_E img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .titulo h1 {
+        font-size: clamp(22px, 1.5vw, 30px);
+    }
+
+    .menu1 {
+        font-size: clamp(9px, 0.7vw, 12px);
+    }
+
     .navegar {
-        gap: 20px;
+        gap: clamp(15px, 1.8vw, 35px);
     }
+
     .navegar a {
-        font-size: 15px;
-        padding: 9px 12px;
+        font-size: clamp(13px, 0.9vw, 17px);
+        padding: 10px 12px;
     }
+
+    /* =========================
+       HERO / INÍCIO
+    ========================= */
+
     .initial .inicio {
-        min-height: 620px;
-        padding: 60px 10% 40px;
+        width: 100%;
+        min-height: clamp(550px, 42vw, 750px);
     }
+
     section[class*="inicio secao"] {
-        padding-left: 8%;
+        width: 100%;
+        max-width: none;
+        padding-left: clamp(7%, 10vw, 14%);
     }
+
     section[class*="inicio secao"] h1 {
-        font-size: 52px;
-        line-height: 1.15;
+        font-size: clamp(40px, 3vw, 58px);
+        max-width: 900px;
     }
+
     section[class*="inicio secao"] p {
-        font-size: 18px;
-        max-width: 600px;
+        font-size: clamp(16px, 1.2vw, 21px);
+        max-width: 750px;
     }
+
+    /* Botões */
     .inicio a:first-of-type,
     .inicio a:last-of-type {
-        font-size: 15px;
+        font-size: clamp(13px, 0.9vw, 17px);
         padding: 12px 20px;
     }
 
+    /* =========================
+       CONTEÚDOS PRINCIPAIS
+    ========================= */
+
     section[class="A_escola"] {
-        max-width: 1450px;
-        margin: 0 auto;
-        padding: 100px 8%;
-        gap: 60px;
+        padding: 80px clamp(8%, 12vw, 16%);
+        gap: clamp(50px, 5vw, 100px);
     }
+
     section[class="A_escola"] > section h2 {
-        font-size: 32px;
+        font-size: clamp(27px, 2vw, 38px);
     }
+
     section[class="A_escola"] > section p {
-        font-size: 16px;
+        font-size: clamp(15px, 1vw, 18px);
     }
+
+    section[class="A_escola"] video {
+        width: 100%;
+        max-width: 700px;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    /* =========================
+       CURSOS
+    ========================= */
 
     section[class="principais cursos"] {
-        padding: 70px 5% 40px;
-    }
-    section[class="curso_element"] {
-        max-width: 1350px;
-        margin: 0 auto;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 28px;
-    }
-    section.curso_element div {
-        min-height: 380px;
-    }
-    section.curso_element div h3 {
-        font-size: 20px;
+        padding: 80px 5%;
     }
 
+    section[class="curso_element"] {
+        width: 100%;
+        max-width: 1450px;
+        gap: clamp(20px, 2vw, 35px);
+    }
+
+    section.curso_element div {
+        min-height: 400px;
+        padding: clamp(18px, 1.5vw, 28px);
+    }
+
+    section.curso_element div img {
+        height: clamp(190px, 14vw, 260px);
+    }
+
+    section.curso_element div h3 {
+        font-size: clamp(18px, 1.3vw, 25px);
+    }
+
+    section.curso_element div p {
+        font-size: clamp(13px, 0.9vw, 17px);
+    }
+
+    /* =========================
+       RECURSOS
+    ========================= */
+
     section[class="recursos"] {
-        padding: 70px 40px;
+        padding: 75px 6%;
     }
+
     div[class="recursos"] {
-        max-width: 1350px;
-        gap: 20px;
+        width: 100%;
+        max-width: 1500px;
+        gap: clamp(15px, 2vw, 30px);
     }
+
     section[class="recursos"] article h4 {
-        font-size: 16px;
+        font-size: clamp(14px, 1vw, 18px);
     }
+
     section[class="recursos"] article p {
-        font-size: 13px;
+        font-size: clamp(11px, 0.8vw, 15px);
+    }
+
+    section[class="recursos"] i {
+        font-size: clamp(28px, 2vw, 42px);
+    }
+
+    /* =========================
+       GALERIA
+    ========================= */
+
+    section[class="exibir"] {
+        padding: 80px 6% 40px;
     }
 
     div[class="school_parties"] {
-        max-width: 1350px;
-        height: 280px;
-        gap: 20px;
+        width: 100%;
+        max-width: 1500px;
+        height: clamp(240px, 18vw, 350px);
     }
+
     div[class="school_parties"] figure {
-        height: 280px;
+        height: 100%;
     }
-    div[class="school_parties"] figure figcaption {
-        font-size: 13px;
-        padding: 12px;
-    }
+
+    /* =========================
+       PRÉ-FOOTER
+    ========================= */
 
     section[class="pré_footer"] {
-        max-width: 1250px;
-        padding: 40px 50px;
-        margin: 20px auto 40px;
-    }
-    section[class="pré_footer"] article h2 {
-        font-size: 32px;
-    }
-    section[class="pré_footer"] article p {
-        font-size: 15px;
+        width: min(92%, 1450px);
+        max-width: none;
+        padding: clamp(30px, 3vw, 55px);
     }
 
-    .foot_container {
-        max-width: 1400px;
-        gap: 50px;
-    }
-    footer {
-        padding: 55px 5% 25px;
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer,
+    .site-footer {
+        width: 100%;
+        max-width: none;
+        padding-left: 7%;
+        padding-right: 7%;
     }
 
-    /* ===== PÁGINA DE CADASTRO / INSCRIÇÃO ===== */
+    .foot_container,
+    .site-footer .foot_container {
+        width: 100%;
+        max-width: 1500px;
+    }
+    /* =========================================
+   CABEÇALHO PARTILHADO
+   TELAS GRANDES E MUITO GRANDES
+========================================= */
 
-.cadastre {
-        padding: 40px 40px 60px;
-    }
-    .cadastre form {
-        width: min(100%, 1050px);
-        padding: 40px 50px;
-    }
-    .cadastre form h1 {
-        font-size: 28px;
-    }
-    .cadastre .coluna {
-        gap: 22px;
-    }
-    .cadastre input,
-    .cadastre select {
-        min-height: 46px;
-        font-size: 15px;
-    }
+@media (min-width: 1350px) {
 
-    /* ===== PÁGINA DE CONSULTAS ===== */
+    .cabecalho-partilhado {
+        width: 100%;
+        max-width: none;
+        min-height: clamp(85px, 5vw, 110px);
 
-.consultas .navegacao {
-        gap: 36px;
-    }
-    .consultas .navegacao a {
-        font-size: 15px;
-    }
-    .consultas .consultas-container {
-        max-width: 1250px;
-        padding-top: 70px;
-    }
-    .consultas .consultas-hero h1 {
-        font-size: 42px;
-    }
-    .consultas .opcoes-consulta {
-        gap: 24px;
-    }
-    .consultas .footer-conteudo {
-        max-width: 1350px;
+        padding-left: clamp(5%, 7vw, 10%);
+        padding-right: clamp(5%, 7vw, 10%);
+
+        gap: clamp(25px, 3vw, 60px);
     }
 
-    /* ===== GERAL ===== */
-    body {
-        font-size: 16px;
+    /* Área do logo e nome */
+    .cabecalho-partilhado .marca {
+        gap: clamp(12px, 1vw, 20px);
+    }
+
+    .cabecalho-partilhado .marca img {
+        width: clamp(58px, 4vw, 80px);
+        height: clamp(58px, 4vw, 80px);
+    }
+
+    .cabecalho-partilhado .marca-texto h2 {
+        font-size: clamp(22px, 1.6vw, 32px);
+    }
+
+    .cabecalho-partilhado .marca-texto p {
+        font-size: clamp(10px, 0.75vw, 14px);
+    }
+
+    /* Navegação */
+    .cabecalho-partilhado .navegacao {
+        gap: clamp(18px, 2vw, 40px);
+    }
+
+    .cabecalho-partilhado .navegacao a {
+        font-size: clamp(14px, 1vw, 18px);
     }
 }
-
+}
 /* ==============================
    PÁGINA DE CONFIRMAÇÃO
 ============================== */

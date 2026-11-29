@@ -27,6 +27,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $sexo = trim($_POST["sexo"] ?? "");
     $classe = trim($_POST["classe"] ?? "");
     $morada = trim($_POST["morada"] ?? "");
+    $pagamento=trim($POSY["pagamento"] ?? "");
+
 
     if (
         $nome_completo === "" ||
