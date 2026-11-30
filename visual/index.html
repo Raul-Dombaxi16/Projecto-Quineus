@@ -7,7 +7,7 @@
     <title>Instituo Politecnico Médio Quineus — Página inicial</title>
        <meta name="description" content="Venha conhecer o IPMQ conheça a nossa escola, e tenha privilégio de fazer parte da nossa história.">
   
-    <link rel="stylesheet" href="../materiais/estilos.css">
+    <link rel="stylesheet" href="assets/style/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
 
@@ -16,7 +16,7 @@
 <body class="initial">
  <section class="cabecalho">
     <section class="t_E">
-        <img src="../img/logo.png" alt="logo" width="70px" height="50px" style="border-radius: 6px; margin-right: 16px;  object-fit: contain;">
+        <img src="assets/public/logo.png" alt="logo" width="70px" height="50px" style="border-radius: 6px; margin-right: 16px;  object-fit: contain;">
       <section class="titulo">
         <h1>IMPPQ</h1>
         <ul class="menu1">
@@ -42,20 +42,57 @@
     </nav>
 </section>
 
-<section class="inicio" id="inicio">
-    <section class="inicio secao">
-        <h1>FORMANDO O FUTURO COM<br> EXCELÊNCIA,<br>DEDICAÇÃO E <span>INOVAÇÃO</span></h1>
-        <p>Na IMPGQ, acreditamos<br>no potencial de cada aluno para transformar<br>sonhos em grandes realizações</p><br>
+
+<section class="inicio-container" id="inicio">
+
+    <section class="inicio ative" id="inicio1">
+
+        <h1>
+            FORMANDO O FUTURO COM<br>
+            EXCELÊNCIA,<br>
+            DEDICAÇÃO E <span>INOVAÇÃO</span>
+        </h1>
+
+        <p>
+            Na IMPGQ, acreditamos no potencial de cada aluno
+            para transformar sonhos em grandes realizações.
+        </p>
+
         <article>
             <a href="#escola">CONHEÇA A ESCOLA</a>
             <a href="cadastre.php">INSCREVA-SE</a>
-            
         </article>
+
     </section>
 
+    <section class="inicio" id="inicio2">
+    <h1>
+        UM ESPAÇO DE<br>
+        APRENDIZAGEM E <span>INOVAÇÃO</span>
+    </h1>
+
+    <p>
+        Uma instituição comprometida com a formação
+        académica, profissional e humana dos seus alunos.
+    </p>
+
+    
+
+
+    <article>
+        <a href="#escola">CONHEÇA A ESCOLA</a>
+        <a href="cadastre.html">INSCREVA-SE</a>
+    </article>
 </section>
+
+<div class="controles">   
+    <button id="play">✓</button><br>
+    <button id="pause">x</button>
+</div>
+</section>
+
 <section class="A_escola" id="escola">
-    <section>
+    <section >
         <h3>SOBRE O IMPPQ</h3>
         <h2>
           Excelência na formação <br> para um futuro melhorar  
@@ -97,53 +134,77 @@
 
 
 </section>
+
 <section class="principais cursos" id="cursos">
-  <h3>nossos cursos</h3>
-  <h2>Cursos que preparam para o futuro</h2>
-  <section class="curso_element">
-    <div>
-         <img src="../img/01_informatica.png" alt="Laboratório de informática">
-      
-      <h3>Tecnico de Informatica</h3> 
-      
-      <a href="">Saiba mais</a>
+
+    <div class="titulo_secao">
+        <span>FORMAÇÃO ACADÉMICA</span>
+        <h2>Construa o seu futuro connosco.</h2>
+        <p>
+            Descubra as nossas áreas de formação e encontre o caminho
+            certo para desenvolver o seu potencial.
+        </p>
     </div>
-    <div>
-        <img src="../img/02_informatica_de_gestao.png" alt="Informática de gestão">
-      
-      <h3>Informatica de Gestão</h3> 
-      
-      <a href="">Saiba mais</a>
-    </div><div>
-         <img src="../img/06_gestao_empresarial.png" alt="Gestão empresarial">
-      
-      <h3>Gestão empresarial</h3> 
-      
-      <a href="">Saiba mais</a>
-    </div><div>
-         <img src="../img/05_contabilidade.png" alt="Contabilidade">
-      
-      <h3>Contabilidade</h3> 
-      
-      <a href="">Saiba mais</a>
+
+    <section class="curso_element">
+
+        <div>
+            <span class="numero_curso">01</span>
+            <i class="fa-solid fa-laptop-code"></i>
+            <h3>Técnico de Informática</h3>
+            <p>Desenvolva competências em tecnologia, programação e sistemas informáticos.</p>
+            <a href="cadastre.html">Explorar curso <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div>
+            <span class="numero_curso">02</span>
+            <i class="fa-solid fa-computer"></i>
+            <h3>Informática de Gestão</h3>
+            <p>Integre conhecimentos tecnológicos e empresariais para resolver desafios organizacionais.</p>
+            <a href="cadastre.html">Explorar curso <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div>
+            <span class="numero_curso">03</span>
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>Gestão Empresarial</h3>
+            <p>Prepare-se para gerir organizações, liderar equipas e tomar decisões estratégicas.</p>
+            <a href="cadastre.html">Explorar curso <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div>
+            <span class="numero_curso">04</span>
+            <i class="fa-solid fa-calculator"></i>
+            <h3>Contabilidade</h3>
+            <p>Adquira conhecimentos financeiros, contabilísticos e administrativos.</p>
+            <a href="cadastre.html">Explorar curso <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div>
+            <span class="numero_curso">05</span>
+            <i class="fa-solid fa-network-wired"></i>
+            <h3>GSI</h3>
+            <p>Explore os sistemas de informação e a sua importância na gestão das organizações.</p>
+            <a href="cadastre.html">Explorar curso <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div>
+            <span class="numero_curso">06</span>
+            <i class="fa-solid fa-users"></i>
+            <h3>Recursos Humanos</h3>
+            <p>Desenvolva competências na gestão de pessoas e no desenvolvimento organizacional.</p>
+            <a href="cadastre.html">Explorar curso <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+    </section>
+
+    <div class="rodape_cursos">
+        <p>O conhecimento é o primeiro passo para transformar o futuro.</p>
+        <a href="cadastre.html">Faça a sua candidatura <i class="fa-solid fa-arrow-right"></i></a>
     </div>
-    <div>
-         <img src="../img/03_gestao_sistemas_informaticos.png" alt="Gestão de sistemas informáticos">
-      
-      <h3>GSI</h3> 
-      
-      <a href="">Saiba mais</a>
-    </div>
-    <div>
-         <img src="../img/04_recursos_humanos.png" alt="Recursos humanos">
-      
-      <h3>recursos Humanos</h3> 
-      
-      <a href="">Saiba mais</a>
-    </div> 
-  </section>
 
 </section>
+
 <section class="recursos" id="recursos">
     <p>PORQUÊ ESCOLHER O IMPPQ?</p>
     <h3>Mais que ensino,formação para vida</h3>
@@ -226,7 +287,49 @@
 
   </section>
 </section>
-<?php include("../reutilizaveis/footer.php"); ?>
- <script src="../script/script.js"></script>
+<footer class="site-footer">
+  <div class="foot_container">
+    <section class="footer_child1">
+      <h2>IMPPQ</h2>
+      <ul class="menu1">
+        <li>EXCELÊNCIA</li>
+        <li class="ter">DEDICAÇÃO</li>
+        <li class="ter">INOVAÇÃO</li>
+      </ul>
+      <p>Formando o futuro com Excelência,<br>dedicação e Inovação</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://wa.me/942252523" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <section class="footer_child2">
+      <h3>Links rápidos</h3>
+      <ul>
+        <li><a href="Home.php#inicio">Início</a></li>
+        <li><a href="Home.php#escola">A escola</a></li>
+        <li><a href="Home.php#cursos">Cursos</a></li>
+        <li><a href="Home.php#recursos">Benefícios</a></li>
+        <li><a href="consultas.php">Consultas</a></li>
+        <li><a href="https://wa.me/942252523">Contacto</a></li>
+      </ul>
+    </section>
+    <section class="footer_child3">
+      <h3>Contacto</h3>
+      <ul>
+        <li><span>9xx xxx xxx</span></li>
+        <li><span>example@.com</span></li>
+        <li><span>cacuaco, shalina</span></li>
+      </ul>
+    </section>
+    <section class="footer_4">
+      <h3>Horário de atendimento</h3>
+      <p>Segunda–Sexta: 7h30–17h00</p>
+      <p>Sábado: 8h00–11h00</p>
+    </section>
+  </div>
+  <p class="slr">© <span id="current-year"></span> IMPPQ — Todos os direitos reservados</p>
+</footer>
+ <script src="assets/js/main.js"></script>
 </body>
 </html>

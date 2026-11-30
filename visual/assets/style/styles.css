@@ -52,6 +52,7 @@ body {
     align-items: center;
     justify-content: space-between;
     position:fixed;
+    z-index:10000;
 
     
 }
@@ -101,73 +102,227 @@ body {
     background: var(--destaques);
 }
 
-.initial .inicio {
+.inicio-container {
     width: 100%;
-    min-height: 450px;
-    background-image: url("../img/fundo_inicio.PNG");
+    min-height: 520px;
     background-size: cover;
     background-position: center;
-    
+    background-color: #101c2b;
     padding: 8px 18px;
     margin-bottom: 1px;
+    position: relative;
+    overflow: hidden;
 }
-.inicio.secão {
+
+/* Camada escura sobre a imagem */
+.inicio-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 16, 31, .94) 0%,
+        rgba(5, 16, 31, .78) 45%,
+        rgba(5, 16, 31, .35) 100%
+    );
+    z-index: -1;
+}
+
+/* Brilho suave no fundo */
+.inicio-container::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: -120px;
+    left: 20%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, .13),
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+.inicio-container button{
+    position: absolute;
+    right: 3%;
+    top:18%;
+    z-index: 10000000000;
+}
+
+/* Conteúdo principal */
+.inicio {
     width: 100%;
-}
-section[class*="inicio secao"] {
-    min-height: 450px;
+    min-height: 520px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-left: 5%;
+    padding-left: 6%;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s ease, visibility .8s ease;
 }
-section[class*="inicio secao"] h1 {
-    
-    font-size: 33px;
-    margin-bottom: 15px;
-    color: var(--fundo_principal);
-    line-height: 1.1;
+
+#inicio1{
+    background: url("../public/fundo_inicio.PNG");
+    background-size: cover;background-position: center;background-repeat: no-repeat;
+    width: 100%;
+
 }
-section[class*="inicio secao"] h1 span {
-    color: var(--palavras_i);
+
+.inicio.ative {
+    opacity: 1;
+    visibility: visible;
 }
-section[class*="inicio secao"] p {
-    font-size: 16px;
-    color: #ffffff;
-    line-height: 1.5;
+#inicio2 {
+    background-image:
+    linear-gradient(
+        110deg,
+        rgba(7, 33, 57, .92) 0%, transparent 100%
+    ),
+    url("../public/DJI_0009.JPG");background-size: cover;background-position: center;background-repeat: no-repeat;
+
 }
-.inicio article {
-    margin: 15px 1px 1px 0;
+
+/* botoes controladores */
+.controles {
+    position: absolute;
+    bottom: 25%;
+    right: 10%;
+    z-index: 1000;
     display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
 }
-.inicio a:first-of-type,
-.inicio a:last-of-type {
+
+.controles button {
+    padding: 9px 18px;
+    border: none;
+    outline: none;
+    border-radius: 2rem;
+    background: rgba(173, 167, 167, 0.397);
+    color:white;
+    font-size: calc(2.5rem - 1.5vw);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+    flex:1;
+}
+#play{
+    right: 10%;
+}
+#pause{
+    left: 1.5%;
+}
+
+.controles button:hover {
+    background: #D4A83F;
+    color: #072139;
+    border-color: #D4A83F;
+    transform: translateY(-3px);
+    border-radius:2.5rem;
+}
+
+.controles button:active {
+    transform: scale(.92);
+}
+
+/* Título */
+.inicio h1 {
+    font-size: clamp(34px, 4.5vw, 54px);
+    font-weight: 800;
+    margin-bottom: 22px;
+    color: var(--fundo_principal);
+    line-height: 1.13;
+    letter-spacing: -1.3px;
+}
+
+.inicio h1 span {
+    color: var(--palavras_i);
+    text-shadow: 0 0 18px rgba(255, 255, 255, .25);
+}
+
+/* Descrição */
+.inicio p {
+    font-size: 17px;
+    color: rgba(255, 255, 255, .88);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0;
+}
+
+/* Botões */
+.inicio article {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.inicio article a {
     display: inline-block;
-    padding: 10px 14px;
-    border-radius: 5px;
+    padding: 14px 22px;
+    border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
     font-size: 13px;
-}
-.inicio a:first-of-type {
-    border: 1.5px solid var(--palavras_i);
-    color: #ffffffdd;
-}
-.inicio a:first-of-type:hover {
-    background: rgba(255,255,255,.12);
-}
-.inicio a:last-of-type {
-    color: var(--secoges_p);
-    background: var(--palavras_i);
-    font-weight: bold;
-}
-.inicio a:last-of-type:hover {
-  background: var(--destaque_hover);
+    font-weight: 700;
+    letter-spacing: .5px;
+    transition: all .3s ease;
 }
 
-    
+/* Primeiro botão */
+.inicio article a:first-of-type {
+    border: 1.5px solid var(--palavras_i);
+    color: #fff;
+    background: rgba(255, 255, 255, .04);
+    backdrop-filter: blur(5px);
+}
+
+.inicio article a:first-of-type:hover {
+    background: rgba(255, 255, 255, .14);
+    box-shadow: 0 0 18px rgba(255, 255, 255, .12);
+    transform: translateY(-3px);
+}
+
+/* Segundo botão */
+.inicio article a:last-of-type {
+    color: var(--secoges_p);
+    background: var(--palavras_i);
+    box-shadow: 0 5px 20px rgba(255, 255, 255, .12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de brilho no botão */
+.inicio article a:last-of-type::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, .4),
+        transparent
+    );
+    transition: left .5s ease;
+}
+
+.inicio article a:last-of-type:hover::before {
+    left: 150%;
+}
+
+.inicio article a:last-of-type:hover {
+    background: var(--destaque_hover);
+    box-shadow: 0 0 22px rgba(255, 255, 255, .2);
+    transform: translateY(-3px);
+}
 
 section[class="A_escola"] {
     width: 100%;
@@ -251,121 +406,240 @@ section[class="A_escola"] video {
     overflow:hidden;
 }
 
-section[class="principais cursos"] {
-    width: 100%;
-    min-height: 600px;
-    background: var(--fundo_sec);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 60px 20px;
-}
-section[class="principais cursos"] > h3 {
-    font-size: 17px;
-    color: #114798;
-    margin-bottom: 7px;
-}
-section[class="principais cursos"] > h2 {
-    font-size: 18px;
-    color: var(--footer);
-    margin-bottom: 35px;
-    text-align: center;
-}
-section[class="curso_element"] {
-    width: 100%;
-    max-width: 1200px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    height: auto;
-}
 
-section.curso_element div {
-    width: 100%;
-    min-height: 340px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: 18px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
+/* =====================================
+   SECÇÃO DE CURSOS — QUINEUS
+===================================== */
+
+.principais.cursos {
+    padding: 110px 7%;
+    background: #071B33;
+    color: #F5F7FA;
+    position: relative;
     overflow: hidden;
-    box-sizing: border-box;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
 }
 
+/* Detalhe decorativo */
 
-section.curso_element div:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.10);
-    border-color: #cbd5e1;
-}
-section.curso_element div img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    display: block;
-    border-radius: 10px;
-    margin-bottom: 16px;
-    transition: transform 0.4s ease;
-}
+.principais.cursos::before {
+    content: "QUINEUS";
+    position: absolute;
+    top: 50px;
+    right: -30px;
 
+    color: rgba(255, 255, 255, .025);
+    font-size: clamp(100px, 18vw, 250px);
+    font-weight: 800;
+    letter-spacing: -12px;
 
-section.curso_element div:hover  {
-    transform: scale(1.03);
-}
-section.curso_element div h3 {
-    font-size: 23px;
-    font-weight: 700;
-    color: #172554;
-    margin: 0 0 10px;
-    line-height: 1.4;
-}
-section.curso_element div p {
-    font-size: 16px;
-    color: #64748b;
-    line-height: 1.7;
-    margin: 0 0 16px;
+    pointer-events: none;
 }
 
+/* Título */
 
-section.curso_element div a {
-    display: inline-block;
-    margin-top: auto;
-    padding: 10px 16px;
-    background: #2563eb;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: background 0.3s ease;
-    width: 100%;
-}
-
-section.curso_element div a:hover {
-    background: #1d4ed8;
-}
-
-section[class="curso_element"] div h3 {
-    font-size: 17px;
-    color: var(--text_p);
+.principais.cursos .titulo_secao {
+    max-width: 680px;
+    margin: 0 auto 65px;
     text-align: center;
-    margin: 0 auto;
-    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
 }
-section[class="curso_element"] div p {
+
+.principais.cursos .titulo_secao span {
+    color: #C5A15B;
     font-size: 11px;
-    color: var(--text_sec);
-    text-align: center;
-    margin-bottom: 14px;
-    line-height: 1.5;
-    padding:10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.principais.cursos .titulo_secao h2 {
+    color: #F5F7FA;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 49px);
+    line-height: 1.2;
+    margin: 17px 0;
+}
+
+.principais.cursos .titulo_secao p {
+    color: #AFC0D1;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Grelha dos cursos */
+
+.curso_element {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    border-top: 1px solid rgba(255, 255, 255, .16);
+    position: relative;
+    z-index: 1;
+}
+
+.curso_element > div {
+    position: relative;
+    padding: 40px 35px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+    transition: background .3s, padding .3s;
+}
+
+.curso_element > div:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, .16);
+}
+
+.curso_element > div:hover {
+    background: rgba(255, 255, 255, .055);
+    padding-left: 43px;
+}
+
+/* Número */
+
+.numero_curso {
+    position: absolute;
+    top: 35px;
+    right: 35px;
+
+    color: rgba(255, 255, 255, .25);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+/* Ícones */
+
+.curso_element > div > i {
+    color: #C5A15B;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+/* Títulos */
+
+.curso_element h3 {
+    color: #F5F7FA;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* Descrições */
+
+.curso_element p {
+    max-width: 430px;
+    color: #AFC0D1;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 23px;
+}
+
+/* Links */
+
+.curso_element a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #D8B875;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.curso_element a i {
+    transition: transform .3s;
+}
+
+.curso_element a:hover i {
+    transform: translateX(6px);
+}
+
+/* Rodapé da secção */
+
+.rodape_cursos {
+    max-width: 1200px;
+    margin: 45px auto 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.rodape_cursos p {
+    color: #AFC0D1;
+    font-size: 13px;
+}
+
+.rodape_cursos a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 20px;
+
+    background: #C5A15B;
+    color: #071B33;
+
+    font-size: 11px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.rodape_cursos a:hover {
+    background: #F5F7FA;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .principais.cursos {
+        padding: 80px 6%;
+    }
+
+    .principais.cursos .titulo_secao {
+        margin-bottom: 40px;
+        text-align: left;
+    }
+
+    .curso_element {
+        grid-template-columns: 1fr;
+    }
+
+    .curso_element > div:nth-child(odd) {
+        border-right: 0;
+    }
+
+    .curso_element > div {
+        padding: 32px 15px;
+    }
+
+    .curso_element > div:hover {
+        padding-left: 20px;
+    }
+
+    .curso_element h3 {
+        font-size: 23px;
+    }
+
+    .numero_curso {
+        right: 15px;
+        top: 28px;
+    }
+
+    .rodape_cursos {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 
 section[class="recursos"] {
@@ -375,7 +649,7 @@ section[class="recursos"] {
         flex-direction: column;
     align-items: center;
     padding: 50px 20px;
-    background: #062a5a;
+    background: #071B33;
 }
 section[class="recursos"] > p {
     font-size: 11px;
@@ -537,7 +811,7 @@ section[class="pré_footer"] a > i {
 footer {
     width: 100%;
      min-height: 300px;
-    background: var(--footer);
+    background: rgba(7, 27, 71,1);
     padding: 45px 5% 20px;
     color: white;
 }
