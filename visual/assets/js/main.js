@@ -37,3 +37,12 @@ stop.addEventListener("click", pause);
 
 
 play();
+
+const btn=document.querySelector("#mostrar");
+const menu=document.querySelector(".navegar")
+
+btn.addEventListener("click",()=>{
+    menu.classList.toggle("visivel");
+})
+let data=document.querySelector("#current-year");
+data.textContent=new Date().getFullYear();
