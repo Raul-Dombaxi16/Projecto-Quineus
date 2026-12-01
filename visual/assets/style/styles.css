@@ -605,7 +605,7 @@ section[class="A_escola"] video {
 
 /* RESPONSIVIDADE */
 
-@media (max-width: 700px) {
+@media (max-widtgh: 700px) {
 
     .principais.cursos {
         padding: 80px 6%;
@@ -937,27 +937,62 @@ section[class="footer_child1"] .menu1 li {
         width: 100%;
         min-height: auto;
         padding: 12px 17px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
+        display:flex;
+        justify-content:space-between;
     }
     .t_E {
-        justify-content: center;
-        text-align: center;
+        display: flex;
+        flex-direction:column;
+        align-items:center;
+
     }
     .t_E img {
-        width: 60px;
-        height: 45px;
-        margin-right: 10px !important;
+        width: 35px;
+        height: 35px;
+        margin-right: 5px !important;
     }
     .titulo h1 {
-        font-size: 21px;
+        font-size: 15px;
+        text-align: center;
     }
     .menu1 {
         justify-content: center;
         font-size: 7px;
     }
-    .navegar {
+    .navegar{
+        display:none;
+    }
+    .cabecalho button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        color: rgba(12, 0, 0, 0.982);
+        background: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+}
+
+.cabecalho button:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.05);
+}
+
+.cabecalho button:active {
+    transform: scale(0.95);
+}
+
+.cabecalho button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+    .navegar.visivel{
         width: 100%;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1002,6 +1037,39 @@ section[class="footer_child1"] .menu1 li {
     .inicio a:last-of-type {
         font-size: 12px;
         padding: 10px 13px;
+    }
+     #inicio1 {
+        height: 600px;
+        padding: 2.5rem 3% 2.5rem;
+        justify-content: center;
+    }
+
+    #inicio1 h1 {
+        padding-top: 0.5%;
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
+        line-height: 1.2;
+    }
+
+    #inicio1 p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        max-width: 100%;
+    }
+    .controles{
+        display: none;
+    }
+
+    #inicio1 article {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    #inicio1 article a {
+        font-size: 0.8rem;
+    }
+    #inicio1 > article{
+        padding-bottom: 3%;
     }
     section[class="A_escola"] {
         grid-template-columns: 1fr;
