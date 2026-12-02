@@ -19,7 +19,7 @@ let f = null;
 
 function play() {
     if (f === null) {
-        f = setInterval(mudarSecao, 5000);
+        f = setInterval(mudarSecao, 2000);
     }
 }
 
