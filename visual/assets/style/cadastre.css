@@ -1,0 +1,727 @@
+
+:root {
+    --primary: #0D2F5B;
+    --primary-hover: #174477;
+    --background: #F3F7FC;
+    --surface: #FFFFFF;
+    --text: #23364D;
+    --muted: #718096;
+    --border: #DCE6EF;
+    --focus: #8DBBD9;
+    --radius: 9px;
+    --shadow: 0 12px 36px rgba(13, 47, 91, .065);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "DM Sans", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.cabecalho {
+    min-height: 82px;
+    width: 100%;
+    padding: 0 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--primary);
+    color: #fff;
+    position: relative;
+    z-index: 20;
+    box-shadow: 0 3px 14px rgba(7, 29, 55, .12);
+}
+
+.identidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.identidade img {
+    width: 58px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.titulo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.titulo strong {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.titulo small {
+    margin-top: 5px;
+    color: rgba(255,255,255,.72);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .9px;
+    white-space: nowrap;
+}
+
+.titulo small i {
+    color: #9FC6E5;
+    font-style: normal;
+    padding: 0 2px;
+}
+
+.navegar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.navegar a {
+    color: rgba(255,255,255,.86);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.navegar a:hover,
+.navegar a[aria-current="page"]:not(.link-inscricao) {
+    color: #fff;
+}
+
+.navegar .link-inscricao {
+    padding: 9px 14px;
+    color: var(--primary);
+    background: #fff;
+    border-radius: 5px;
+}
+
+.navegar .link-inscricao:hover {
+    background: #EAF2F9;
+}
+
+/* Menu mobile */
+
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 38px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    background: #fff;
+    border-radius: 2px;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.pagina-inscricao {
+    width: 100%;
+    flex: 1;
+    padding: 45px 18px 64px;
+}
+
+.intro-pagina {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto 22px;
+}
+
+.sobretitulo {
+    color: #5D7F9F;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.intro-pagina h1 {
+    margin: 5px 0 6px;
+    color: var(--primary);
+    font-size: clamp(23px, 3vw, 31px);
+    line-height: 1.2;
+    letter-spacing: -.7px;
+}
+
+.intro-pagina p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+#formInscricao {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 30px 36px 22px;
+    background: var(--surface);
+    border: 1px solid #E5ECF3;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Progresso */
+
+.progresso-container {
+    margin-bottom: 28px;
+}
+
+.progresso-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#etapaNome {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.etapas-pontos {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+}
+
+.ponto {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D9E3EC;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.ponto.active {
+    background: var(--primary);
+    transform: scale(1.25);
+}
+
+/* =========================
+   ETAPAS DO FORMULÁRIO
+========================= */
+
+.etapa {
+    display: none;
+    flex-wrap: wrap;
+    gap: 17px 20px;
+}
+
+.etapa.active {
+    display: flex;
+    animation: aparecer .28s ease both;
+}
+
+.etapa[hidden] {
+    display: none !important;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.etapa-header {
+    width: 100%;
+    padding-bottom: 13px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid #EDF1F5;
+}
+
+.numero-etapa {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #7894AE;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.etapa-header h2 {
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.etapa-header p,
+.subsecao p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.subsecao {
+    width: 100%;
+    padding: 5px 0 7px;
+    border-bottom: 1px solid #EDF1F5;
+}
+
+.subsecao h3 {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.form-group {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-largo {
+    flex-basis: 100%;
+}
+
+.form-group label {
+    color: #294764;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.form-group label span {
+    color: #B45C5C;
+}
+
+.form-group label small {
+    color: #8997A6;
+    font-weight: 500;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.form-group input::placeholder {
+    color: #A1ADBA;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(141,187,217,.14);
+}
+
+.form-group input[type="file"] {
+    height: auto;
+    min-height: 42px;
+    padding: 6px;
+    font-size: 11px;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    padding: 7px 10px;
+    margin-right: 8px;
+    color: var(--primary);
+    background: #EDF3F8;
+    border: 0;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Confirmação */
+
+.confirmacao {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 13px;
+    background: #F7F9FC;
+    border: 1px solid #E7EDF3;
+    border-radius: 7px;
+}
+
+.confirmacao input {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.confirmacao label {
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* Resumo */
+
+.resumo-inscricao {
+    width: 100%;
+    padding: 17px 18px;
+    background: #F7F9FC;
+    border: 1px solid #E7EDF3;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.resumo-inscricao strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.resumo-inscricao p + p {
+    margin-top: 7px;
+}
+
+/* =========================
+   BOTÕES DE NAVEGAÇÃO
+========================= */
+
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid #EDF1F5;
+}
+
+.form-navigation button {
+    min-width: 112px;
+    min-height: 39px;
+    padding: 0 17px;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, opacity .2s ease;
+}
+
+.form-navigation button:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.form-navigation .btn-anterior {
+    color: var(--primary);
+    background: #fff;
+    border-color: var(--border);
+}
+
+.form-navigation .btn-anterior:hover:not(:disabled) {
+    background: #F3F7FB;
+}
+
+.form-navigation button:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+}
+
+.nota-obrigatorios {
+    margin-top: 12px;
+    color: #8997A6;
+    font-size: 10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.rodape {
+    width: 100%;
+    padding: 25px 5.5%;
+    color: rgba(255,255,255,.78);
+    background: #092747;
+}
+
+.rodape-conteudo {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+}
+
+.rodape-marca {
+    flex: 1 1 250px;
+}
+
+.rodape-marca strong {
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: .8px;
+}
+
+.rodape-marca p {
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+.rodape-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.rodape-links a {
+    font-size: 10px;
+    transition: color .2s ease;
+}
+
+.rodape-links a:hover {
+    color: #fff;
+}
+
+.rodape-copy {
+    flex-basis: 100%;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.5);
+    font-size: 9px;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+/* Tablets */
+
+@media (max-width: 850px) {
+
+    .cabecalho {
+        min-height: 74px;
+        padding: 0 24px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navegar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 14px 22px 19px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--primary);
+        box-shadow: 0 12px 18px rgba(7,29,55,.14);
+    }
+
+    .navegar.aberto {
+        display: flex;
+    }
+
+    .navegar a {
+        padding: 11px 4px;
+        font-size: 12px;
+    }
+
+    .navegar .link-inscricao {
+        margin-top: 8px;
+        padding: 10px 13px;
+        text-align: center;
+    }
+
+    #formInscricao {
+        padding: 26px 25px 20px;
+    }
+}
+
+/* Telemóveis */
+
+@media (max-width: 560px) {
+
+    .cabecalho {
+        min-height: 68px;
+        padding: 0 16px;
+    }
+
+    .identidade {
+        gap: 9px;
+    }
+
+    .identidade img {
+        width: 48px;
+        height: 42px;
+    }
+
+    .titulo strong {
+        font-size: 18px;
+    }
+
+    .titulo small {
+        font-size: 6.5px;
+        letter-spacing: .55px;
+    }
+
+    .pagina-inscricao {
+        padding: 30px 10px 42px;
+    }
+
+    .intro-pagina {
+        padding: 0 5px;
+        margin-bottom: 17px;
+    }
+
+    .intro-pagina h1 {
+        font-size: 24px;
+    }
+
+    .intro-pagina p {
+        max-width: 340px;
+        font-size: 12px;
+    }
+
+    #formInscricao {
+        padding: 22px 16px 18px;
+        border-radius: 9px;
+    }
+
+    .etapa {
+        gap: 14px;
+    }
+
+    .form-group {
+        flex-basis: 100%;
+    }
+
+    .etapa-header h2 {
+        font-size: 18px;
+    }
+
+    .progresso-container {
+        margin-bottom: 23px;
+    }
+
+    .form-navigation {
+        margin-top: 21px;
+    }
+
+    .form-navigation button {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .rodape {
+        padding: 25px 18px;
+    }
+
+    .rodape-conteudo {
+        gap: 13px;
+    }
+
+    .rodape-marca {
+        flex-basis: 100%;
+    }
+
+    .rodape-links {
+        gap: 12px 18px;
+    }
+}
+
+/* Ecrãs muito pequenos */
+
+@media (max-width: 360px) {
+
+    .titulo small {
+        font-size: 5.5px;
+        letter-spacing: .3px;
+    }
+
+    #formInscricao {
+        padding: 20px 12px;
+    }
+
+    .form-navigation {
+        gap: 8px;
+    }
+
+    .form-navigation button {
+        padding: 0 10px;
+        font-size: 10px;
+    }
+}
