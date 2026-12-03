@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulário de inscrição do Instituto Médio Politécnico Privado Quineus.">
+    <title>Inscrição | IMPGQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style/cadastre.css">
+    <script src="assets/js/cadastre.js" defer></script>
+</head>
+<body>
+
+<header class="cabecalho">
+    <a class="identidade" href="index.html" aria-label="Página inicial do IMPGQ">
+        <img src="assets/public/logo.png" alt="Logótipo do IMPGQ">
+        <span class="titulo">
+            <strong>IMPGQ</strong>
+            <small>EXCELÊNCIA <i>•</i> DEDICAÇÃO <i>•</i> INOVAÇÃO</small>
+        </span>
+    </a>
+
+    <nav class="navegar" id="menu-principal" aria-label="Menu principal">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#escola">Escola</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="index.html#recursos">Benefícios</a>
+        <a href="consultas.php">Consultas</a>
+        <a href="confirmacao.php">Confirmação</a>
+        <a href="https://wa.me/942252523" target="_blank" rel="noopener">Contacto</a>
+        <a class="link-inscricao" href="cadastre.html" aria-current="page">Inscreva-se</a>
+    </nav>
+
+    <button class="menu-toggle" id="mostrar" type="button"
+            aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+
+<main class="pagina-inscricao">
+    <div class="intro-pagina">
+        <span class="sobretitulo">CANDIDATURAS <p id="current-year"></p></span>
+        <h1>Comece aqui o seu percurso.</h1>
+        <p>Preencha os dados solicitados para iniciar o processo de inscrição no IMPGQ.</p>
+    </div>
+
+    <form id="formInscricao" method="post" enctype="multipart/form-data" novalidate>
+        <div class="progresso-container">
+            
+            <div class="etapas-pontos" aria-hidden="true">
+                <span class="ponto active"></span><span class="ponto"></span>
+                <span class="ponto"></span><span class="ponto"></span>
+                <span class="ponto"></span><span class="ponto"></span>
+            </div>
+        </div>
+
+        <!-- ETAPA 1 -->
+        <section class="etapa active" data-nome="Dados pessoais">
+            <div class="etapa-header">
+                <span class="numero-etapa">01 / 06</span>
+                <h2>Dados pessoais</h2>
+                <p>Informações de identificação do candidato.</p>
+            </div>
+
+            <div class="form-group campo-largo">
+                <label for="nome">Nome completo <span>*</span></label>
+                <input type="text" id="nome" name="nome" placeholder="Nome completo" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+                <label for="nascimento">Data de nascimento <span>*</span></label>
+                <input type="date" id="nascimento" name="nascimento" required>
+            </div>
+            <div class="form-group">
+                <label for="sexo">Sexo <span>*</span></label>
+                <select id="sexo" name="sexo" required>
+                    <option value="">Selecione</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Feminino">Feminino</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bi">Número do BI <span>*</span></label>
+                <input type="text" id="bi" name="bi" placeholder="Número do Bilhete de Identidade" required>
+            </div>
+            <div class="form-group">
+                <label for="nacionalidade">Nacionalidade <span>*</span></label>
+                <input type="text" id="nacionalidade" name="nacionalidade" placeholder="Nacionalidade" required>
+            </div>
+            <div class="form-group">
+                <label for="naturalidade">Naturalidade <span>*</span></label>
+                <input type="text" id="naturalidade" name="naturalidade" placeholder="Local de nascimento" required>
+            </div>
+            <div class="form-group">
+                <label for="telefone">Telefone <span>*</span></label>
+                <input type="tel" id="telefone" name="telefone" placeholder="923 000 000" autocomplete="tel" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email <small>(opcional)</small></label>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="provincia">Província <span>*</span></label>
+                <input type="text" id="provincia" name="provincia" placeholder="Província" required>
+            </div>
+            <div class="form-group">
+                <label for="municipio">Município <span>*</span></label>
+                <input type="text" id="municipio" name="municipio" placeholder="Município" required>
+            </div>
+            <div class="form-group campo-largo">
+                <label for="bairro">Bairro / Morada <span>*</span></label>
+                <input type="text" id="bairro" name="bairro" placeholder="Bairro e rua" required>
+            </div>
+        </section>
+
+        <!-- ETAPA 2 -->
+        <section class="etapa" data-nome="Dados académicos" hidden>
+            <div class="etapa-header">
+                <span class="numero-etapa">02 / 06</span>
+                <h2>Dados académicos</h2>
+                <p>Informações sobre o percurso escolar do candidato.</p>
+            </div>
+            <div class="form-group">
+                <label for="anoLectivo">Ano lectivo <span>*</span></label>
+                <select id="anoLectivo" name="anoLectivo" required>
+                    <option value="">Selecione o ano lectivo</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="classe">Classe pretendida <span>*</span></label>
+                <select id="classe" name="classe" required>
+                    <option value="">Selecione a classe</option>
+                    <option>7ª Classe</option><option>8ª Classe</option><option>9ª Classe</option>
+                    <option>10ª Classe</option><option>11ª Classe</option><option>12ª Classe</option>
+                    <option>13ª Classe</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="curso">Curso pretendido <span>*</span></label>
+                <select id="curso" name="curso" required>
+                    <option value="">Selecione o curso</option>
+                    <option>Técnico de Informática</option><option>Informática de Gestão</option>
+                    <option>Gestão Empresarial</option><option>Contabilidade</option>
+                    <option>GSI</option><option>Recursos Humanos</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tipoCandidatura">Tipo de candidatura <span>*</span></label>
+                <select id="tipoCandidatura" name="tipoCandidatura" required>
+                    <option value="">Selecione</option>
+                    <option>Novo aluno</option><option>Transferência</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="escolaAnterior">Escola de proveniência <span>*</span></label>
+                <input type="text" id="escolaAnterior" name="escolaAnterior" placeholder="Nome da escola anterior" required>
+            </div>
+            <div class="form-group">
+                <label for="ultimaClasse">Última classe concluída</label>
+                <select id="ultimaClasse" name="ultimaClasse">
+                    <option value="">Selecione</option>
+                    <option>6ª Classe</option><option>7ª Classe</option><option>8ª Classe</option>
+                    <option>9ª Classe</option><option>10ª Classe</option><option>11ª Classe</option>
+                    <option>12ª Classe</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ETAPA 3 -->
+        <section class="etapa" data-nome="Dados familiares" hidden>
+            <div class="etapa-header">
+                <span class="numero-etapa">03 / 06</span>
+                <h2>Dados familiares</h2>
+                <p>Informações sobre os pais do candidato.</p>
+            </div>
+            <div class="subsecao"><h3>Dados do pai</h3></div>
+            <div class="form-group">
+                <label for="nomePai">Nome completo do pai</label>
+                <input type="text" id="nomePai" name="nomePai" placeholder="Nome do pai">
+            </div>
+            <div class="form-group">
+                <label for="telefonePai">Telefone do pai</label>
+                <input type="tel" id="telefonePai" name="telefonePai" placeholder="923 000 000">
+            </div>
+            <div class="form-group campo-largo">
+                <label for="profissaoPai">Profissão do pai</label>
+                <input type="text" id="profissaoPai" name="profissaoPai" placeholder="Profissão">
+            </div>
+            <div class="subsecao"><h3>Dados da mãe</h3></div>
+            <div class="form-group">
+                <label for="nomeMae">Nome completo da mãe</label>
+                <input type="text" id="nomeMae" name="nomeMae" placeholder="Nome da mãe">
+            </div>
+            <div class="form-group">
+                <label for="telefoneMae">Telefone da mãe</label>
+                <input type="tel" id="telefoneMae" name="telefoneMae" placeholder="923 000 000">
+            </div>
+            <div class="form-group campo-largo">
+                <label for="profissaoMae">Profissão da mãe</label>
+                <input type="text" id="profissaoMae" name="profissaoMae" placeholder="Profissão">
+            </div>
+        </section>
+
+        <!-- ETAPA 4 -->
+        <section class="etapa" data-nome="Encarregado de educação" hidden>
+            <div class="etapa-header">
+                <span class="numero-etapa">04 / 06</span>
+                <h2>Encarregado de educação</h2>
+                <p>Informações da pessoa responsável pelo aluno.</p>
+            </div>
+            <div class="form-group">
+                <label for="nomeEncarregado">Nome completo <span>*</span></label>
+                <input type="text" id="nomeEncarregado" name="nomeEncarregado" placeholder="Nome do encarregado" required>
+            </div>
+            <div class="form-group">
+                <label for="parentesco">Grau de parentesco <span>*</span></label>
+                <select id="parentesco" name="parentesco" required>
+                    <option value="">Selecione</option>
+                    <option>Pai</option><option>Mãe</option><option>Tio</option>
+                    <option>Tia</option><option>Irmão</option><option>Outro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="biEncarregado">Número do BI <span>*</span></label>
+                <input type="text" id="biEncarregado" name="biEncarregado" placeholder="Número do BI" required>
+            </div>
+            <div class="form-group">
+                <label for="telefoneEncarregado">Telefone <span>*</span></label>
+                <input type="tel" id="telefoneEncarregado" name="telefoneEncarregado" placeholder="923 000 000" required>
+            </div>
+            <div class="form-group">
+                <label for="profissaoEncarregado">Profissão</label>
+                <input type="text" id="profissaoEncarregado" name="profissaoEncarregado" placeholder="Profissão">
+            </div>
+            <div class="form-group">
+                <label for="moradaEncarregado">Morada</label>
+                <input type="text" id="moradaEncarregado" name="moradaEncarregado" placeholder="Morada do encarregado">
+            </div>
+        </section>
+
+        <!-- ETAPA 5 -->
+        <section class="etapa" data-nome="Documentação e pagamento" hidden>
+            <div class="etapa-header">
+                <span class="numero-etapa">05 / 06</span>
+                <h2>Documentação e pagamento</h2>
+                <p>Documentos necessários e informações financeiras.</p>
+            </div>
+            <div class="form-group">
+                <label for="documentoBI">Cópia do BI</label>
+                <input type="file" id="documentoBI" name="documentoBI" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+            <div class="form-group">
+                <label for="certificado">Certificado / Declaração</label>
+                <input type="file" id="certificado" name="certificado" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+            <div class="form-group">
+                <label for="fotografia">Fotografia tipo passe</label>
+                <input type="file" id="fotografia" name="fotografia" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label for="declaracao">Declaração da escola anterior</label>
+                <input type="file" id="declaracao" name="declaracao" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+            <div class="subsecao"><h3>Informações de pagamento</h3><p>Consulte os valores oficiais junto da instituição.</p></div>
+            <div class="form-group">
+                <label for="metodoPagamento">Método de pagamento</label>
+                <select id="metodoPagamento" name="metodoPagamento">
+                    <option value="">Selecione</option>
+                    <option>Transferência bancária</option>
+                    <option>Depósito bancário</option>
+                    <option>Presencial</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="referenciaPagamento">Referência da operação</label>
+                <input type="text" id="referenciaPagamento" name="referenciaPagamento" placeholder="Referência (se aplicável)">
+            </div>
+            <div class="form-group campo-largo">
+                <label for="comprovativo">Comprovativo de pagamento</label>
+                <input type="file" id="comprovativo" name="comprovativo" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+        </section>
+
+        <!-- ETAPA 6 -->
+        <section class="etapa" data-nome="Revisão da inscrição" hidden>
+            <div class="etapa-header">
+                <span class="numero-etapa">06 / 06</span>
+                <h2>Revisão da inscrição</h2>
+                <p>Confira os dados antes de concluir o processo.</p>
+            </div>
+            <div class="resumo-inscricao">
+                <strong>Antes de submeter</strong>
+                <p>Confirme se os dados pessoais, académicos, familiares e do encarregado estão correctos. Verifique também os documentos seleccionados.</p>
+                <p>Se precisar de corrigir alguma informação, utilize o botão “Anterior” para regressar às etapas anteriores.</p>
+            </div>
+            <div class="form-group confirmacao">
+                <input type="checkbox" id="declaracaoVerdade" name="declaracaoVerdade" required>
+                <label for="declaracaoVerdade">Confirmo que as informações fornecidas são verdadeiras. <span>*</span></label>
+            </div>
+        </section>
+
+        <!-- UM ÚNICO CONTAINER DE NAVEGAÇÃO PARA TODAS AS ETAPAS -->
+        <div class="form-navigation">
+            <button type="button" class="btn-anterior" id="btnAnterior" >← Anterior</button>
+            <button type="button" class="btn-proximo" id="btnProximo">Próximo <span>→</span></button>
+        </div>
+        <p class="nota-obrigatorios">Os campos assinalados com * são de preenchimento obrigatório.</p>
+
+        
+    </form>
+</main>
+
+<footer class="rodape">
+    <div class="rodape-conteudo">
+        <div class="rodape-marca">
+            <strong>IMPGQ</strong>
+            <p>Instituto Médio Politécnico Privado Quineus</p>
+        </div>
+        <div class="rodape-links">
+            <a href="index.html">Página inicial</a>
+            <a href="consultas.php">Consultas</a>
+            <a href="confirmacao.php">Confirmação</a>
+        </div>
+        <p class="rodape-copy">© <span id="current-year"></span> IMPGQ. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>
