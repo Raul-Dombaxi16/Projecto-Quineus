@@ -46,18 +46,18 @@
         <p>Preencha os dados solicitados para iniciar o processo de inscrição no IMPGQ.</p>
     </div>
 
-    <form id="formInscricao" method="post" enctype="multipart/form-data" novalidate>
+    <form id="formInscricao" method="post" enctype="multipart/form-data">
         <div class="progresso-container">
             
             <div class="etapas-pontos" aria-hidden="true">
-                <span class="ponto active"></span><span class="ponto"></span>
-                <span class="ponto"></span><span class="ponto"></span>
-                <span class="ponto"></span><span class="ponto"></span>
+                <span class="ponto active">1</span><span class="ponto">2</span>
+                <span class="ponto">3</span><span class="ponto">4</span>
+                <span class="ponto">5</span><span class="ponto">6</span>
             </div>
         </div>
 
         <!-- ETAPA 1 -->
-        <section class="etapa active" data-nome="Dados pessoais">
+        <section class="etapa " data-nome="Dados pessoais">
             <div class="etapa-header">
                 <span class="numero-etapa">01 / 06</span>
                 <h2>Dados pessoais</h2>
@@ -125,7 +125,7 @@
                 <label for="anoLectivo">Ano lectivo <span>*</span></label>
                 <select id="anoLectivo" name="anoLectivo" required>
                     <option value="">Selecione o ano lectivo</option>
-                    <option value="2027">2027</option>
+                    <option id="ano" value="2027">2027</option>
                 </select>
             </div>
             <div class="form-group">
