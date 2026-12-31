@@ -71,15 +71,16 @@ textoLetivo.textContent=`${timeNow.getFullYear()}/ ${timeNow.getFullYear() + 1}`
 
 
 
-const form = document.querySelector("#formInscricao");
-let alunos
-
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
+    if (!form.reportValidity()) {
+        return;
+    }
+
     const info = new FormData(form);
 
-    alunos={
+    alunos = {
         pessoais: {
             nome: info.get("nome"),
             nascimento: info.get("nascimento"),
@@ -109,7 +110,6 @@ form.addEventListener("submit", (e) => {
                 telefone: info.get("telefonePai"),
                 profissao: info.get("profissaoPai")
             },
-
             mae: {
                 nome: info.get("nomeMae"),
                 telefone: info.get("telefoneMae"),
@@ -140,10 +140,9 @@ form.addEventListener("submit", (e) => {
         },
 
         confirmacao: {
-            declaracaoVerdade: info.get("declaracaoVerdade")
+            declaracaoVerdade: info.has("declaracaoVerdade")
         }
-    } 
-    
-});
-console.log(alunos)
+    };
 
+    console.log(alunos);
+});
